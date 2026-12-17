@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Russian glossary can have exactly the phrase you need, with a different ending on every word. I built a small Python tool to find it.">
+  <title>RU Term Finder | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e1e9d8">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div><p class="case-category">Open source · Terminology</p><h1>RU Term Finder</h1><p class="case-deck">A Russian glossary can have exactly the phrase you need, with a different ending on every word. I built a small Python tool to find it.</p></div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-ru-term-finder">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/blue-planter.webp" width="1000" height="459" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption>Matching inflected Russian terms</figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div><p class="case-stamp">My role</p><p class="case-role">I built the command-line tool and wrote the Russian and English examples.</p></div>
+        <div class="case-copy"><h2 id="case-heading">From a glossary entry to a match in the text</h2>
+          <p>A translator gives the tool a Russian source text and a bilingual CSV glossary. The tool finds inflected phrases and returns the original wording, its position in the text and the glossary translation.</p>
+<p>The glossary can contain terms of two to eight words. After installation, the search runs offline. You can open the results in a spreadsheet and check the surrounding sentence before accepting a suggestion.</p>
+          <a class="case-cta" href="https://github.com/yanotburnexe/ru-term-finder">See the code and try the sample <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="example-heading">
+      <div><p class="case-stamp">Try the example</p></div>
+      <div class="case-demo"><h2 id="example-heading">Which phrase matches the glossary?</h2><p>The sample glossary translates <span lang="ru">повышенный спрос</span> as <em>high demand</em>. Open each phrase to see the lookup result.</p>
+      <details name="example"><summary><span lang="ru">из-за повышенного спроса</span></summary><p>Match. <span lang="ru">Повышенного спроса</span> is the inflected form of the glossary entry. The phrase means “because of high demand.”</p></details>
+<details name="example"><summary><span lang="ru">фестивали повысили спрос</span></summary><p>No match. Here <span lang="ru">повысили</span> is a verb. The sentence means “the festivals increased demand.” Using “high demand” would change the sentence.</p></details>
+      </div>
+    </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="context.html"><small>Next project</small><strong>Context for UI translators</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

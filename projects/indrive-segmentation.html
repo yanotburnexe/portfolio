@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A translator opening a help article could see the question and its answer run together. Numbered lists broke in the wrong places, and section headings appeared more than once.">
+  <title>Making help articles readable in the translation editor | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e5ead7">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div><p class="case-category">Translation workflow · inDrive</p><h1>Making help articles readable in the translation editor</h1><p class="case-deck">A translator opening a help article could see the question and its answer run together. Numbered lists broke in the wrong places, and section headings appeared more than once.</p></div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-indrive-segmentation">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/studio-windows.webp" width="1000" height="1333" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption class="case-result"><strong>SRX</strong> <span>custom segmentation rules in Crowdin</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div><p class="case-stamp">My role</p><p class="case-role">I wrote custom Segmentation Rules eXchange (SRX) rules for help content in Crowdin.</p></div>
+        <div class="case-copy">
+          <h2 id="case-heading">Where should a translation segment end?</h2>
+          <p>Crowdin uses segment boundaries to decide which pieces of a document a translator can edit and which pieces to store in translation memory. Turning segmentation off kept the article together, but a small edit could then make a whole block harder to reuse.</p>
+          <p>I set line breaks as boundaries between FAQ questions and answers. I also protected list numbers and bullets from unwanted splits and extracted section headings as separate strings. Translators could review the question, answer and heading individually. When a help article changed, the unchanged pieces were still available for reuse.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="mt-routing.html"><small>Next project</small><strong>Routing translation jobs from the TMS</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

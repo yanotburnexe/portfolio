@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a document translation service at Yango. A Go API and Python worker turn uploaded files into editable drafts using translation memory, glossaries and LLM routing.">
+  <title>Self-service translation for product teams | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #f5e6bf">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Translation engineering · Yango</p>
+          <h1>Self-service translation for product teams</h1>
+          <p class="case-deck">I built a document translation service at Yango. You give it a file, a target language and an optional brief about your audience. It uses the team's glossary and returns an editable draft, so a reviewer can work directly in the document.</p>
+        </div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-self-service-mt">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/tall-cactus.webp" width="780" height="1700" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption class="case-result"><strong>39 test files</strong> <span>translated from English to French and downloaded in an end-to-end test with a live model.</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" id="architecture" aria-labelledby="architecture-heading">
+        <div>
+          <p class="case-stamp">My role</p>
+          <p class="case-role">I designed the architecture and wrote the Go API and Python worker. I also built the browser interface and connected the same service to an AI assistant.</p>
+        </div>
+        <div class="case-copy">
+          <h2 id="architecture-heading">How a file moves through the service</h2>
+          <p>I separated taking the request from translating the document. Once the upload finishes, you can close the browser or chat. The worker keeps going, and the job ID brings you back to the result.</p>
+          <ol class="service-map" aria-label="Translation service architecture">
+            <li>
+              <div class="service-node"><strong>Browser or AI assistant</strong><span>Both submit the file and brief through the same Model Context Protocol (MCP) interface.</span></div>
+            </li>
+            <li>
+              <div class="service-node"><strong>Go API</strong><span>Checks access and file limits, records the job and queues it for translation.</span></div>
+              <div class="service-resource"><strong>PostgreSQL + file storage</strong><span>The database tracks jobs, segments and asset versions. The files are stored separately.</span></div>
+            </li>
+            <li>
+              <div class="service-node"><strong>Python worker</strong><span>Extracts paragraphs, cells or subtitle cues, translates them in batches and puts them back in the document.</span></div>
+              <div class="service-resource"><strong>Language resources + model API</strong><span>The worker looks up approved translations and terminology before requesting new translations.</span></div>
+            </li>
+            <li>
+              <div class="service-node"><strong>Draft ready for review</strong><span>The requester can reopen the job, see its warnings and download the saved file.</span></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="routing-heading">
+        <div><p class="case-stamp">Model routing</p></div>
+        <div class="case-copy">
+          <h2 id="routing-heading">What actually goes to the model?</h2>
+          <p>I compared translation scores for current large language models (LLMs) by language pair. I used those results to choose the initial model and built a routing table that can assign a different model to each language pair and content type.</p>
+          <p>The worker first checks the team's translation memory. It can reuse an approved exact match immediately. For new text it calls the selected model's API with the brief, nearby text, relevant glossary terms and similar translations as examples.</p>
+          <p>I added reversible masking for details the service detects. For example, it can replace an email address with a placeholder before the API call and restore the address when it rebuilds the file.</p>
+          <p>A paragraph or spreadsheet cell keeps its own ID throughout. If a batch comes back with a broken placeholder in one segment, the worker can retry that segment and keep the usable translations.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="document-heading">
+        <div><p class="case-stamp">Document QA</p></div>
+        <div class="case-copy">
+          <h2 id="document-heading">A glossary term, a placeholder and a Word table</h2>
+          <p>I tested a Russian-to-English Word document with a table and three glossary terms. One was <span lang="ru">«путевой лист»</span>, which the test glossary specified as <em>waybill</em>. The downloaded draft used all three terms, kept the table and bold text, and left <code>{fleet_name}</code> and <code>15%</code> intact.</p>
+          <p>One phrase still needed an editor. The model translated <span lang="ru">«условная надбавка»</span> as <em>conditional surcharge</em>. The example described a hypothetical charge. The file and terminology checks had passed, but that distinction changed the meaning.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="review-heading">
+        <div><p class="case-stamp">Review and reuse</p></div>
+        <div class="case-demo">
+          <h2 id="review-heading">What happens after translation?</h2>
+          <details open>
+            <summary>A linguist corrects the draft</summary>
+            <p>The linguist downloads an XLIFF file with the source and translation side by side. When the edited file comes back, the service checks the segment IDs and protected placeholders, then rebuilds the document as a new version. The first draft stays available.</p>
+          </details>
+          <details>
+            <summary>A translation outgrows its slide</summary>
+            <p>In one presentation, a longer Russian paragraph overlapped the Arabic line below. I added text fitting for supported PowerPoint text boxes. It keeps the box in place and flags changed slides for a visual check.</p>
+          </details>
+          <details>
+            <summary>The team wants to reuse an edit</summary>
+            <p>A reviewer can preview the edited source and target segments, select the pairs worth keeping and approve them for translation memory. The next matching document can reuse that wording.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="indrive-quality-index.html"><small>Next project</small><strong>Scoring translation quality inside Crowdin</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

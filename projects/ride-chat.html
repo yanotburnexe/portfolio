@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built an evaluation pipeline for Yango's ride chat to test whether a translated conversation still gives a driver and passenger enough information to meet.">
+  <title>Will the driver know where to go? | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e5dff2">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Machine translation · Yango</p>
+          <h1>Will the driver know where to go?</h1>
+          <p class="case-deck">A driver said they were stuck at a barrier. The translation said they'd hit it. I worked with Yango's in-app chat team to test whether the translation still gave each person enough information to know what to do next.</p>
+        </div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-ride-chat">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/orange-van.webp" width="780" height="1700" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption class="case-result"><strong>1,749 chats</strong> <span>in the head-to-head comparison, with the same ride tasks scored for both finalists.</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div><p class="case-stamp">My role</p><p class="case-role">I designed the benchmark, wrote the Python pipeline and built the dashboards. I could open any flagged message and see which words the judge thought had changed the meaning.</p></div>
+        <div class="case-copy">
+          <h2 id="case-heading">The shortlist changed when I reversed the languages</h2>
+          <p>I started with six neural translation engines and ten language directions. DeepL led on all five metrics for Arabic to English. In the other direction, three engines each came first on a different measure. Those scores helped me decide which translations deserved a closer look.</p>
+          <p>Then I read the chats. About two-thirds of the messages in the sample I used for the judging prompt were six words or fewer. There are several good ways to translate “where r u.” Scoring against one reference can make a perfectly usable answer look poor. I wrote a rubric for the details a driver or passenger actually needs.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="example-heading">
+        <div><p class="case-stamp">Try the rubric</p></div>
+        <div class="case-demo">
+          <h2 id="example-heading">Would you flag this translation?</h2>
+          <details name="rubric"><summary>“I'll call you” becomes “Call me.”</summary><p>Critical. The translation swaps who has to act. Both people could now be waiting for the other to call.</p></details>
+          <details name="rubric"><summary>The request to wait loses “five minutes.”</summary><p>Major. The driver still knows to wait, but has lost the information needed to decide how long.</p></details>
+          <details name="rubric"><summary>A greeting mixes languages and has no final punctuation.</summary><p>If the greeting still means the same thing, the judge should return an empty error list. People write like this in chat.</p></details>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="judge-heading">
+        <div><p class="case-stamp">Message-level evaluation</p></div>
+        <div class="case-copy">
+          <h2 id="judge-heading">I tested the judges, too</h2>
+          <p>For each message, I asked a large language model (LLM) to identify the words affected, classify the error and explain its severity. I saved the raw responses. My parser kept failed requests available for retry and excluded invalid annotations from the scores. That kept a missing verdict from looking like a clean translation.</p>
+          <p>I had four judges score the same 26,250 translations from seven configurations. Two judges had also supplied translations. Each ranked its own model first. All four agreed on the weakest configuration, but sometimes one called a message critical and another called it clean.</p>
+          <p>For the two finalists, I used a judge outside the candidate set and paired their translations message by message. On 5,588 of 6,174 matched messages, the penalties tied. I wanted to see whether a difference on one turn still mattered after the next person replied.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="views-heading">
+        <div><p class="case-stamp">Conversation-level evaluation</p></div>
+        <div class="case-copy">
+          <h2 id="views-heading">One conversation, two different screens</h2>
+          <p>Each finalist translated one turn at a time. Then I rebuilt the chat as each person would see it. On the driver's screen, the driver's own words stayed in the original language and the passenger's replies appeared in translation. On the passenger's screen, it was the other way around.</p>
+          <p>The judge saw the original chat and both screens for one anonymous candidate at a time. It checked whether details such as an entrance or a waiting time survived the translation and cited the message behind its verdict. If a passenger asked where to meet and got no reply, pickup could still be unresolved even if every word was translated correctly.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="results-heading">
+        <div><p class="case-stamp">Offline results</p></div>
+        <div class="case-copy">
+          <h2 id="results-heading">Which model kept more ride details intact?</h2>
+          <p>I compared the finalists on 2,898 ride tasks that the judge could score in both versions of 1,749 chats. A chat counted once if the judge flagged at least one of those tasks as impaired.</p>
+          <table class="ride-results">
+            <caption>Chats with at least one impaired task</caption>
+            <thead><tr><th scope="col">Finalist</th><th scope="col">Flagged chats</th><th scope="col">Share</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Model A</th><td>433 of 1,749</td><td>24.8%</td></tr>
+              <tr><th scope="row">Model B</th><td>372 of 1,749</td><td>21.3%</td></tr>
+            </tbody>
+          </table>
+          <p>The gap was 3.5 percentage points in B's favor. I estimated a 95% interval of 1.5 to 5.4 points by resampling whole chats with both versions kept together.</p>
+          <p>We also replayed the current translation engine in a separate three-way comparison of 1,816 chats. Arrival and waiting stood out. Of 1,125 shared tasks in that category, the judge flagged 337 with the current engine and 147 with Model A. B had the lowest flagged share of chats overall. We took B into the next cycle of integration and fine-tuning, with examples like the barrier message as regression cases.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="outcome-heading">
+        <div><p class="case-stamp">Product impact</p></div>
+        <div class="case-copy">
+          <h2 id="outcome-heading">Did the ride actually happen?</h2>
+          <p>I kept recorded ride outcomes hidden from the judge and joined them back after scoring. After setting aside chats about changing or canceling an order, 91.4% of historical rides completed when both reconstructions showed pickup agreement. When both left pickup open, 82.3% completed. The passengers and drivers had never seen the candidate translations, so that gap describes an association.</p>
+          <p>There was uncertainty in the judge, too. On 30 of 220 duplicate pairs, it changed its answer about pickup agreement on identical text. I'd use a held-out bilingual review set to check those judgments. To measure a change in completed rides, I'd run a live test with both sides of each chat assigned to the same translation system.</p>
+          <nav class="ride-sources" aria-label="Article and conference talk">
+            <a class="case-cta" href="https://yanotburn.substack.com/p/scoring-mt-by-business-outcome">Read the full article on Substack <span aria-hidden="true">↗</span></a>
+            <a class="case-cta" href="https://www.youtube.com/watch?v=IOUhUY0pVHI&amp;t=3028s">Watch the conference talk <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="ru-term-finder.html"><small>Next project</small><strong>RU Term Finder</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

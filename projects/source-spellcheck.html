@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editors used to open every string in a localization task to check the Russian spelling. I built a bot that reads the strings together and flags the ones that need a closer look.">
+  <title>Checking Russian strings before translation | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e5ecd6">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Source quality · Yango</p>
+          <h1>Checking Russian strings before translation</h1>
+          <p class="case-deck">Editors used to open every string in a localization task to check the Russian spelling. I built a bot that reads the strings together and flags the ones that need a closer look.</p>
+        </div>
+        <div class="case-plate">
+          <div class="art-tile photo-cover photo-source-spellcheck">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/garden-light.webp" width="1000" height="1333" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div>
+          <p class="case-stamp">My role</p>
+          <p class="case-role">I built the checker and defined which strings it could approve automatically.</p>
+        </div>
+        <div class="case-copy">
+          <h2 id="case-heading">Which strings can the bot approve?</h2>
+            <p>A task can link to one string, a whole collection, or both. The bot expands those links and removes duplicates before asking a language model to check the Russian text. A clear result can approve the string for spelling. If the answer is ambiguous, an editor makes the call.</p>
+            <p>Some strings need more context than a spelling check can give them. I excluded plural forms and empty source values from automatic approval. Coordinators could then review the results together instead of opening every string by hand.</p>
+          <figure class="case-plate case-diagram">
+            <svg viewBox="0 0 360 174" aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto;background:var(--field-accent);border:1px solid var(--field-ink);border-radius:4px" font-family="Georgia, serif" font-size="16" fill="#262327">
+              <path d="M56 87h58m0 0v-30h52m-52 30v31h52" fill="none" stroke="#262327" stroke-width="2.2"/>
+  <rect x="22" y="64" width="57" height="46" rx="4" fill="#faf7ed" stroke="#262327" stroke-width="2"/><path d="M32 77h35m-35 7h30m-30 7h20" stroke="#777364" stroke-width="2"/>
+  <rect x="161" y="38" width="166" height="37" rx="18" fill="#b5c990" stroke="#262327" stroke-width="2"/><path d="m174 56 5 5 10-12" fill="none" stroke="#262327" stroke-width="2.3"/><text x="202" y="62">Approve</text>
+  <rect x="161" y="100" width="166" height="37" rx="18" fill="#f3d09d" stroke="#262327" stroke-width="2"/><circle cx="181" cy="118" r="7" fill="none" stroke="#262327" stroke-width="2"/><path d="m186 123 6 6" stroke="#262327" stroke-width="2"/><text x="202" y="124">Editor review</text>
+            </svg>
+            <figcaption>Eligible strings can pass. Uncertain results go to an editor.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="example-heading">
+        <div><p class="case-stamp">Try the example</p></div>
+        <div class="case-demo">
+          <h2 id="example-heading">What would you send to an editor?</h2>
+          <p>These two fictional interface strings show where the same spelling check has different limits.</p>
+          <details name="example"><summary><span lang="ru">Выберите адрес</span></summary><p>This means “Choose an address.” It is a complete, correctly spelled instruction. A clear spelling result can approve it.</p></details>
+          <details name="example"><summary><span lang="ru">{count} поездки</span></summary><p>The form of the word for “trip” depends on the number. The checker skips plural forms, so an editor can review the set together.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="indrive-segmentation.html"><small>Next project</small><strong>Making help articles readable in the translation editor</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 468" width="700" height="468" fill="none">
+  <title>Orca breaching in front of a vermilion sun</title>
+  <defs>
+    <clipPath id="sol"><circle cx="322" cy="198" r="141"/></clipPath>
+    <path id="sea" d="M32 358c37-21 73-25 112-14 40 11 67 19 113 8 52-13 81-39 130-32 48 7 70 28 120 29 69 1 98-30 159-17"/>
+    <path id="cross" d="M-5 0H5M0-5V5"/>
+    <path id="star" d="M0-10C.7-3.1 2.4-1.1 8 0 2.3.8 1.1 2.4 0 10-.8 2.6-2.7.7-8 0-2.5-.9-.8-3.2 0-10Z"/>
+    <pattern id="dots" width="6.8" height="6.8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="#232224"/></pattern>
+    <pattern id="solgrain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#f6f3eb"/><circle cx="5" cy="5" r=".5" fill="#f6f3eb"/></pattern>
+    <path id="animal" d="M91 245c0-15 18-33 42-46 39-22 81-32 132-33 12-1 20-5 27-16 13-21 22-57 52-91 4-5 8-7 10-5 2 3-2 14-4 23-5 28-14 64-4 82 6 10 20 17 42 21 41 8 79 13 113 8 24-3 46-9 65-19 9-16 6-37-4-55 16 6 30 18 37 34 8 17 6 32 2 43 15 0 31 8 45 19 11 9 18 18 25 29-20-10-34-10-50-13-24-4-42-13-59-27-28 15-46 31-73 48-38 25-93 54-150 64-66 11-128 8-181-7-31-9-56-24-65-43-2-5-3-10-2-16Z"/>
+    <clipPath id="body"><use xlink:href="#animal"/></clipPath>
+  </defs>
+
+  <g stroke="#9186d3" stroke-width="1">
+    <path d="M113 194A210 190 0 0 1 444 59" opacity=".56"/>
+    <path d="M134 156a198 179 0 0 1 89-92m224 10a191 177 0 0 1 55 60" opacity=".45"/>
+    <path d="M132 118C225 11 426 14 525 144" stroke-dasharray="1 6" opacity=".66"/>
+    <path d="M490 93c43 40 57 74 64 122" opacity=".38"/>
+  </g>
+  <circle cx="322" cy="198" r="141" fill="#ef512c"/>
+  <g clip-path="url(#sol)">
+    <path fill="url(#solgrain)" opacity=".72" d="M178 58h289v285H178z"/>
+    <g stroke="#f6f3eb" opacity=".78">
+      <path d="M177 250h288m-289 7h289m-289 7h289m-289 7h289m-289 7h289"/>
+      <path d="M177 285h288m-289 7h289m-289 7h289m-289 7h289" stroke-width="1.7"/>
+      <path d="M177 313h288m-289 7h289m-289 7h289m-289 7h289" stroke-width="2.7"/>
+    </g>
+  </g>
+
+  <g fill="#9186d3"><use xlink:href="#star" transform="translate(121 111)"/><use xlink:href="#star" transform="translate(524 129) scale(.8)"/><use xlink:href="#star" transform="translate(599 235) scale(.55)"/></g>
+  <g stroke="#232224" stroke-width=".95" opacity=".72"><use xlink:href="#cross" transform="translate(92 211)"/><use xlink:href="#cross" transform="translate(419 35) scale(.82)"/><use xlink:href="#cross" transform="translate(573 180) scale(.76)"/></g>
+  <g fill="#9186d3"><circle cx="109" cy="123" r="1.5"/><circle cx="535" cy="117" r="1.4"/><circle cx="94" cy="267" r="1.4"/><circle cx="455" cy="51" r="1.4"/><circle cx="577" cy="251" r="1.25"/></g>
+
+  <!-- Parallel cuts follow a single swell like contours on a sounding chart. -->
+  <g stroke="#9186d3" stroke-width="1.25" opacity=".88">
+    <use xlink:href="#sea" transform="translate(24 -5) scale(.92 1)" stroke-dasharray="119 81 53 89 99 24"/>
+    <use xlink:href="#sea" transform="translate(12 1) scale(.96 1)"/>
+    <use xlink:href="#sea" transform="translate(4 7) scale(.98 1)"/>
+    <use xlink:href="#sea" transform="translate(1 13)"/>
+    <use xlink:href="#sea" transform="translate(0 19)"/>
+    <use xlink:href="#sea" transform="translate(-2 25)"/>
+    <use xlink:href="#sea" transform="translate(4 31) scale(.985 1)"/>
+    <use xlink:href="#sea" transform="translate(12 37) scale(.96 1)"/>
+    <use xlink:href="#sea" transform="translate(17 43) scale(.948 1)"/>
+    <use xlink:href="#sea" transform="translate(24 49) scale(.92 1)"/>
+    <use xlink:href="#sea" transform="translate(49 55) scale(.852 1)"/>
+    <use xlink:href="#sea" transform="translate(63 61) scale(.81 1)"/>
+    <use xlink:href="#sea" transform="translate(82 67) scale(.76 1)" stroke-dasharray="250 12 48 28 163"/>
+    <use xlink:href="#sea" transform="translate(102 73) scale(.69 1)" stroke-dasharray="120 53 113 33 132"/>
+  </g>
+
+  <g transform="translate(-12 5) rotate(24 350 234)">
+    <!-- The far pectoral fin and flukes sit behind the belly. -->
+    <path d="M194 273c10 22 17 50 39 71 8 7 18 8 18 0-1-20-8-43-11-62" fill="#232224" stroke="#f6f3eb" stroke-width="2"/>
+    <path d="M210 297c8 17 18 36 29 44m-27-37c6 15 14 26 19 32" stroke="#9186d3" stroke-width="1"/>
+    <use xlink:href="#animal" fill="#232224" stroke="#f6f3eb" stroke-width="3.3" stroke-linejoin="round"/>
+    <g clip-path="url(#body)">
+      <!-- Lower jaw, belly and rising flank patch. -->
+      <path d="M78 246c22 9 44 14 71 16 23 2 43 0 64-2 12 0 21 2 34 9 24 12 46 20 72 22 32 2 49-9 69-22 20-14 42-22 68-23 17-1 36-4 50-12-15 15-39 29-60 49-37 34-82 56-152 61-81 5-157-23-187-49Z" fill="#f6f3eb"/>
+      <path d="M85 263c20 17 52 27 82 27 25 0 56-5 74 0-15 10-28 20-51 26-31-6-75-16-100-29Z" fill="url(#dots)" opacity=".82"/>
+      <path d="M121 271c30 7 53 8 78 5m-61 1c15 2 27 4 41 3m156 20c30 1 49-12 73-27" stroke="#232224" opacity=".8" stroke-width="1.15" stroke-linecap="round"/>
+      <!-- Swept oval eye patch. -->
+      <path d="M175 223c5-12 20-23 39-30 15-5 30-7 39-3-5 12-18 25-35 33-15 7-32 11-42 9-4-1-4-4-1-9Z" fill="#f6f3eb"/>
+      <path d="M180 228c20-1 41-9 57-23-7 10-22 21-40 27l-17 1Z" fill="url(#dots)" opacity=".8"/>
+      <!-- Pale saddle behind the dorsal fin. -->
+      <path d="M354 157c9 12 16 20 35 26 19 6 43 11 56 13-12 3-23 10-33 18-3-13-16-21-35-27-14-5-23-11-27-20Z" fill="#b5acda"/>
+      <g fill="none" stroke="#f6f3eb" stroke-linecap="round">
+        <path d="M105 231c22-26 56-41 95-51m-89 46c15-15 30-24 47-31m57-15c23-4 39-4 49-5m-9 3 12-1" opacity=".82" stroke-width="1.3"/>
+        <path d="M290 166c22-23 22-48 41-76m-30 65c14-21 17-33 23-44m-7 46c6-11 9-23 12-38m-2 34c3-10 5-16 6-24" opacity=".74" stroke-width="1"/>
+        <path d="M421 229c24-13 54-13 79-19m-66 22c18-8 42-11 66-17m-48 13c14-6 34-9 49-14m5-7c19-4 36-11 52-21" opacity=".6" stroke-width="1.05"/>
+        <path d="M574 131c12 13 17 32 12 47m-10-37c7 12 9 22 8 30m24 28c21 6 36 15 47 28m-36-24c10 4 18 9 27 17" opacity=".75" stroke-width="1.05"/>
+      </g>
+      <path d="M92 246c15 8 33 11 55 10 8 0 15-2 22-6" fill="none" stroke="#f6f3eb" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M144 237q6-5 14-2-5 6-13 5Z" fill="#f6f3eb"/><circle cx="151.8" cy="236.9" r="2.3" fill="#232224"/>
+    </g>
+    <path d="M92 254c5 22 29 39 66 50 53 15 115 18 181 7 57-10 112-39 150-64" stroke="#232224" opacity=".8" stroke-width="1.25" stroke-linecap="round"/>
+    <!-- Broad near flipper, with finer cuts indicating its curvature. -->
+    <path d="M222 256c17 3 38 7 53 18 18 13 31 39 45 62 8 13 14 24 10 29-5 6-27 4-45-4-30-13-54-36-64-59-7-15-8-31 1-46Z" fill="#232224"/>
+    <path d="M223 264c-6 23 7 51 24 66 23 22 49 34 71 34m-87-77c5 24 26 49 51 61m-41-46c7 12 16 23 27 31" fill="none" stroke="#f6f3eb" stroke-width="1.25" stroke-linecap="round" opacity=".8"/>
+    <path d="M221 257c10-4 23-2 34 4" stroke="#f6f3eb" opacity=".8" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <g stroke="#232224" stroke-linecap="round" opacity=".68">
+    <path d="M111 305c-10-7-17-10-25-10m27 16c-6-2-10-3-16-3m387 9c5-8 10-12 18-16m-12 16 8-6"/>
+    <path d="M212 422q17 4 31 1m10-2 7-1m231-10q11 0 23-4" stroke-width="1.2"/>
+  </g>
+</svg>

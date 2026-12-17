@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An app button and a marketing message can use the same language pair and still ask very different things of a translation engine. I fine-tuned ModernMT on interface and marketing copy for ride-hailing and grocery delivery.">
+  <title>Adapting MT to product copy | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e5dfee">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Machine translation · Yango</p>
+          <h1>Adapting MT to product copy</h1>
+          <p class="case-deck">An app button and a marketing message can use the same language pair and still ask very different things of a translation engine. I fine-tuned ModernMT on interface and marketing copy for ride-hailing and grocery delivery.</p>
+        </div>
+        <div class="case-plate">
+          <div class="art-tile photo-cover photo-domain-adaptation">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/red-streetlamp.webp" width="1000" height="1333" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div>
+          <p class="case-stamp">My role</p>
+          <p class="case-role">I fine-tuned the models, compared them with the standard engine and used the results to update model routing.</p>
+        </div>
+        <div class="case-copy">
+          <h2 id="case-heading">Testing where fine-tuning helped</h2>
+            <p>I kept the test results separate by language pair and type of copy. I compared the adapted model with the standard one on held-out examples from each domain. That let me check, for instance, how much changed for English to Spanish on a particular set of texts.</p>
+            <p>The gains varied with the language and domain. I used those comparisons to update which model handled each kind of request. A result for interface strings could support a decision about that interface, while marketing copy had its own test results.</p>
+          <figure class="case-plate case-diagram">
+            <svg viewBox="0 0 360 174" aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto;background:var(--field-accent);border:1px solid var(--field-ink);border-radius:4px" font-family="Georgia, serif" font-size="16" fill="#262327">
+              <rect x="31" y="32" width="115" height="40" rx="4" fill="#faf7ed" stroke="#262327" stroke-width="2"/><text x="88" y="58" text-anchor="middle">Standard MT</text>
+  <rect x="31" y="100" width="115" height="40" rx="4" fill="#c6b5df" stroke="#262327" stroke-width="2"/><text x="88" y="125" text-anchor="middle">Adapted MT</text>
+  <path d="M146 52h26v34h28m-54 34h26V86m22-6 7 6-7 6" fill="none" stroke="#262327" stroke-width="2"/>
+  <rect x="206" y="60" width="131" height="52" rx="5" fill="#faf7ed" stroke="#262327" stroke-width="2"/><text x="271" y="83" text-anchor="middle">Same held-out</text><text x="271" y="102" text-anchor="middle">sample</text>
+            </svg>
+            <figcaption>Both versions translate the same held-out sample for each comparison.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="indrive-mobile-tm.html"><small>Next project</small><strong>Cleaning up translation memory for mobile</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

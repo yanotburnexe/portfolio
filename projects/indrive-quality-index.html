@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A linguist could find and fix an error in the editor, then have to record it again in a spreadsheet. I brought those steps together in Crowdin.">
+  <title>Scoring translation quality inside Crowdin | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #ecdfc3">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div><p class="case-category">Linguistic QA · inDrive</p><h1>Scoring translation quality inside Crowdin</h1><p class="case-deck">A linguist could find and fix an error in the editor, then have to record it again in a spreadsheet. I brought those steps together in Crowdin.</p></div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-indrive-quality-index">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/gallery-visitor.webp" width="1000" height="750" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption>Linguistic quality assessment</figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div><p class="case-stamp">My role</p><p class="case-role">I configured the quality criteria, severity weights and scoring rules in the Crowdin LQA plugin.</p></div>
+        <div class="case-copy">
+          <h2 id="case-heading">One review produces both a correction and a score</h2>
+          <p>I designed our 11-criterion quality index and mapped its criteria to the errors a reviewer could mark in the editor. Each severity level carried a different penalty. That let us use the same scoring rules across reviews.</p>
+          <p>During a review, the linguist could mark an error, choose its severity and correct the translation in place. Crowdin then calculated the final score and generated a report showing the errors behind it. The team could follow up on a specific correction without reconciling a separate spreadsheet.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="indrive-mt-evaluator.html"><small>Next project</small><strong>A desktop tool for evaluating machine translation</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

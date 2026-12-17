@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One translated word could get a BLEU score of zero. I wanted localization managers to be able to inspect a result like that themselves, even if they had never run a command-line script.">
+  <title>A desktop tool for evaluating machine translation | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e5dff2">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div><p class="case-category">Machine translation · inDrive</p><h1>A desktop tool for evaluating machine translation</h1><p class="case-deck">One translated word could get a BLEU score of zero. I wanted localization managers to be able to inspect a result like that themselves, even if they had never run a command-line script.</p></div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-indrive-mt-evaluator">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/frog-light.webp" width="1000" height="459" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption class="case-result"><strong>MT</strong> <span>sentence-level evaluation in a desktop app</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div><p class="case-stamp">My role</p><p class="case-role">I evaluated machine translation for help content and built a desktop interface for comparing translation outputs.</p></div>
+        <div class="case-copy">
+          <h2 id="case-heading">Moving from a one-off study to a usable tool</h2>
+          <p>In an inDrive study of self-help content, I sampled roughly 1,689 words and evaluated translations by language using BLEU, hLEPOR and word error rate. The scores helped narrow down where machine translation followed by human editing was worth testing.</p>
+          <p>I later built a Tkinter interface that could load a CSV, spreadsheet or text file, display sentence-level scores and export a report. I added smoothing for short segments so a single-word result would be easier to interpret.</p>
+          <p>For a deeper assessment, I integrated COMETKiwi in a separate tool with batch processing. A localization manager could run the faster metrics first and use the model-based assessment when a closer look was needed.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="source-spellcheck.html"><small>Next project</small><strong>Checking Russian strings before translation</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

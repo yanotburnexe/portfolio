@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Every engine we added to a comparison meant another column for a linguist to review. I built an automated first pass so reviewers could spend their time on the most promising candidates.">
+  <title>Choosing an MT engine for each language pair | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e6e1f1">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div><p class="case-category">Machine translation · Benchmarking</p><h1>Choosing an MT engine for each language pair</h1><p class="case-deck">Every engine we added to a comparison meant another column for a linguist to review. I built an automated first pass so reviewers could spend their time on the most promising candidates.</p></div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-mt-benchmark">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/sunlit-apartments.webp" width="1000" height="459" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption class="case-result"><strong>70%</strong> <span>lower human evaluation costs</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="case-heading">
+        <div><p class="case-stamp">My role</p><p class="case-role">I built the API pipeline, scoring step and handoff to linguists.</p></div>
+        <div class="case-copy"><h2 id="case-heading">A smaller shortlist for human review</h2>
+          <p>The pipeline collects translations from engines through their APIs. It scores the outputs with COMET and BERTScore, then ranks candidates separately for each language pair. An engine that performs well in one direction can end up much lower in another.</p>
+<p>I used those results to shortlist up to three engines per pair for linguists to compare. The change cut evaluation time by one week and reduced human evaluation costs by 70%.</p>
+          <a class="case-cta" href="https://www.linkedin.com/pulse/can-machine-tell-sentence-feels-right-informal-guide-mt-kolesnikova-0ydyf/">Read my guide to MT evaluation <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="continuous-localization.html"><small>Next project</small><strong>From a pull request to a translation task</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>
