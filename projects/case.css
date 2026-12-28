@@ -34,6 +34,70 @@ body.case-page {
 .case-plate figcaption { margin-top: 8px; color: var(--field-muted); text-align: right; font-weight: 500; text-transform:none; letter-spacing: .025em; }
 .case-plate .case-result { display: flex; align-items: baseline; gap: .6rem; text-align: left; }
 .case-result strong { flex: 0 0 auto; color: var(--field-ink); font: 500 1.35rem/1.2 var(--serif); letter-spacing: -.035em; }
+.case-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--field-ink);
+}
+.case-metrics a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+  gap: 9px 14px;
+  padding: clamp(18px, 2.2vw, 29px);
+  text-decoration: none;
+  line-height: 1.42;
+  font-size: .94rem;
+}
+.case-metrics a + a { border-left: 1px solid var(--field-line); }
+.case-metrics strong {
+  justify-self: start;
+  background: linear-gradient(transparent 65%, var(--field-accent) 65% 94%, transparent 94%);
+  font: normal clamp(1.75rem, 3vw, 2.7rem)/1.07 var(--serif);
+  letter-spacing: -.055em;
+}
+.case-metrics span:not(.metric-arrow) { grid-row: 2; grid-column: 1 / -1; color: #494640; }
+.metric-arrow {
+  display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--field-ink); font: 17px/1 var(--sans);
+}
+.case-metrics a:is(:hover, :focus-visible) { background: var(--field-accent); }
+.case-metrics a:is(:hover, :focus-visible) .metric-arrow { background: var(--field-ink); color: var(--field-paper); }
+.case-body :is(h2,p):target { scroll-margin-top: 20px; }
+.case-comparison { margin: 24px 0; font-variant-numeric: tabular-nums; }
+.case-comparison figcaption { margin-bottom: 12px; font-weight: 600; }
+.case-comparison div {
+  display: grid; grid-template-columns: 8em 1fr 3em;
+  align-items: center; gap: 12px; padding-block: 9px; font-size: .95rem;
+  border-top: 1px solid var(--field-line);
+}
+.case-comparison strong { text-align: right; }
+.case-comparison meter {
+  appearance: none; width: 100%; height: 16px;
+  background: #e7e2d9; border: 0; border-radius: 2px; overflow: hidden;
+}
+.case-comparison div:first-of-type { --bar-color: #837d74; }
+.case-comparison div:last-of-type { --bar-color: #7557a8; }
+.case-comparison meter::-webkit-meter-bar { background: none; border: 0; height: 100%; }
+.case-comparison meter::-webkit-meter-optimum-value { background: var(--bar-color, #d4684a); }
+.case-comparison meter::-moz-meter-bar { background: var(--bar-color, #d4684a); }
+@media (max-width: 720px) {
+  .case-metrics { grid-template-columns: 1fr; }
+  .case-metrics a {
+    grid-template-columns: 31% 1fr auto; align-items: center;
+    font-size: .88rem; padding: 16px 3px; gap: 10px;
+  }
+  .case-metrics a + a { border-left: 0; border-top: 1px solid var(--field-line); }
+  .case-metrics span:not(.metric-arrow) { grid-area: auto; }
+  .case-metrics strong { font-size: clamp(1.3rem, 5.2vw, 1.9rem); }
+  .metric-arrow { width: 24px; height: 24px; font-size: 15px; }
+}
+@media (max-width: 440px) {
+  .case-comparison div { grid-template-columns: 1fr auto; gap: 6px; }
+  .case-comparison meter { grid-area: 2 / 1 / 3 / -1; height: 12px; }
+}
 .case-copy .case-diagram { max-width: 450px; margin: 20px 0 0; }
 .case-diagram figcaption { text-align: left; }
 .case-body { display: grid; grid-template-columns: minmax(140px,.3fr) minmax(0,1fr); gap: clamp(25px,6vw,85px); padding: clamp(25px,4vw,53px) 0; border-top: 1px solid var(--field-ink); }

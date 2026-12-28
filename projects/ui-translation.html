@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built a workflow that translates new UI strings with a description of the feature and the right glossary terms. I measured how long it took to save each translation.">
+  <meta name="description" content="I built a workflow that translates new UI strings in context. Over 97% of the translations I timed were saved within five minutes of detection.">
   <title>Translating UI strings in minutes | Yana Kolesnikova</title>
   <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -27,20 +27,25 @@
         <div>
           <p class="case-category">Contextual MT · Yango</p>
           <h1>Translating UI strings in minutes</h1>
-          <p class="case-deck">A new button can be ready to ship before anyone requests a translation. I built a workflow that spots new and updated UI strings, finds out what they do and translates them into another language.</p>
+          <p class="case-deck">If a button ships before the local translation is ready, what does the user see? I built a workflow that finds untranslated UI copy and prepares a version in a second language, even before anyone opens a translation task.</p>
         </div>
         <figure class="case-plate">
           <span class="art-tile photo-cover photo-ui-translation" aria-hidden="true"><span class="photo-print"><img class="snapshot" src="../assets/photos/paper-lanterns.webp" width="1000" height="750" alt="" decoding="async"></span><span class="photo-tape"></span></span>
-          <figcaption class="case-result"><strong>Over 97%</strong> <span>of the translations I timed were saved within five minutes of the workflow picking up each string.</span></figcaption>
+          <figcaption class="case-result"><strong>Over 97%</strong> <span>of the translations I timed were saved within five minutes of the workflow finding the string.</span></figcaption>
         </figure>
       </div>
+      <nav class="case-metrics" aria-label="Results and how I measured them">
+        <a href="#timing"><strong>≈2,900</strong><span>translations saved with context</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#speed"><strong>&lt;2m 30s</strong><span>median from detection to confirmed save</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#coverage"><strong>70% to 93%</strong><span>of strings with a feature description</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+      </nav>
       <section class="case-body" aria-labelledby="grouping">
-        <div><p class="case-stamp">My role</p><p class="case-role">I designed and built the workflow, then checked the context it produced and timed the translations.</p></div>
+        <div><p class="case-stamp">My role</p><p class="case-role">I designed and built the workflow, from finding untranslated strings to checking that each translation and its context were saved.</p></div>
         <div class="case-copy">
           <h2 id="grouping">Which strings belong together?</h2>
-          <p>One code change can include copy for two unrelated features. If I give the translation model one description for the whole change, it can pick the right term for the wrong screen.</p>
-          <p>I taught the workflow to group strings by what they do in the product. For each group, the workflow looks up the feature and describes what the user sees or does. It also checks the product glossary, including cases where a term has a different ending in the sentence.</p>
-          <p>The model gets each group of strings with the relevant terms and the feature description. I added a check to confirm that the translation and its context reached the project. If a newer version causes a conflict, the workflow checks again before retrying.</p>
+          <p>Every evening, the workflow looks for new or edited strings that still need a translation. It checks the change history to find the author. But knowing who added a line of copy tells me very little about what the user is trying to do.</p>
+          <p>I taught the workflow to group strings by what they do on screen. That way, two features in the same code change get separate descriptions. For each group, the workflow looks up the feature and describes what the user sees and which action they can take.</p>
+          <p>I also added a glossary lookup that recognizes different forms of a word. A term can have a different ending in a sentence and still be the same product term. The model gets the matching terms, the feature description and the strings together.</p>
         </div>
       </section>
       <section class="case-body" aria-labelledby="word-choice">
@@ -48,16 +53,33 @@
         <div class="case-demo">
           <h2 id="word-choice">How would you translate <span lang="ru">“Готово”</span>?</h2>
           <p>Here's the same Russian string in two places. Pick a screen to see the English copy.</p>
-          <details name="screen"><summary>A button below a list of filters</summary><p><strong>Done.</strong> The user has finished choosing filters and can close the panel.</p></details>
-          <details name="screen"><summary>A status next to an exported file</summary><p><strong>Ready.</strong> The export has finished. The user can download the file.</p></details>
+          <details name="screen"><summary>A button below a list of filters</summary><p><strong>Done</strong> · The user has finished choosing filters and can close the panel.</p></details>
+          <details name="screen"><summary>A status next to an exported file</summary><p><strong>Ready</strong> · The export has finished. The user can download the file.</p></details>
         </div>
       </section>
       <section class="case-body" aria-labelledby="timing">
-        <div><p class="case-stamp">Results</p></div>
+        <div><p class="case-stamp">Throughput</p></div>
         <div class="case-copy">
-          <h2 id="timing">When was the translation actually ready?</h2>
-          <p>I started the clock when the workflow picked up a string and stopped it when I could confirm the translation had been saved. The median was under two and a half minutes. That leaves out the time between a developer adding a string and the workflow finding it.</p>
-          <p>I also read every feature description from the last week I measured. For more than nine out of ten strings, I could tell where the copy appeared and what the user was doing.</p>
+          <h2 id="timing">When is a translation actually ready?</h2>
+          <p>Over nearly four weeks, the workflow ran every day and saved about 2,200 translations. I also ran it on an earlier backlog of nearly 700 strings. Together, that came to roughly 2,900 translations, each with a context note.</p>
+          <p id="speed">I timed about 1,600 translations. The clock started when the workflow picked up the string and stopped when it confirmed the save. That excludes the wait for the next scheduled run. The median was just under two and a half minutes. In the final week I timed nearly 300 translations. Every one was saved within five minutes.</p>
+          <p>Sometimes a project changed while the model was translating a batch. I added a step that rechecks the project version before retrying a failed save. Of the dozen or so conflicts I reviewed, the workflow resolved all but one on its own, recovering about 30 translations.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="coverage">
+        <div><p class="case-stamp">Context quality</p></div>
+        <div class="case-copy">
+          <h2 id="coverage">Could I tell what the user was doing?</h2>
+          <p>A note can be present and still say very little. I measured how often a string got a description of its own feature instead of a generic note. Coverage rose from about 70% of 1,900 strings in the first 20 days to 93% of roughly 290 in the following week.</p>
+          <p>Then I read the descriptions for all 90 groups from that last week. For about 92% of the strings, I could tell where the copy appeared and what the user saw or did.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="edits">
+        <div><p class="case-stamp">Edit history</p></div>
+        <div class="case-copy">
+          <h2 id="edits">How much of the first draft survived?</h2>
+          <p>I checked the edit history for a small sample of just under 20 strings. I only included strings where the source stayed the same and the translation went through automated confirmation.</p>
+          <p>About two in five kept the exact wording the model had generated. If I started counting at confirmation, all but one looked unchanged. That second count misses edits made before confirmation, so I wouldn't use it to judge the quality of the first draft.</p>
           <a class="case-cta" href="context.html">How I find context for translators <span aria-hidden="true">↗</span></a>
         </div>
       </section>

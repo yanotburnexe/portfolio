@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I separated error annotation from scoring so we could inspect individual judgments and change the weights without running the language models again.">
+  <meta name="description" content="I compared four AI judges on the same translations and built a tool that lets linguists inspect errors and recalculate scores without another model call.">
   <title>Can one error change the ranking? | Yana Kolesnikova</title>
   <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -34,13 +34,18 @@
           <figcaption class="case-result"><strong>4 AI judges</strong> <span>reviewed the same translations so I could compare their decisions message by message.</span></figcaption>
         </figure>
       </div>
+      <nav class="case-metrics" aria-label="Results and how I measured them">
+        <a href="#judges"><strong>≈105,000</strong><span>judgments compared across four models</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#completeness"><strong>150+</strong><span>runs completed in one experiment</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#ties"><strong>≈91%</strong><span>of message pairs received equal penalties</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+      </nav>
       <section class="case-body" aria-labelledby="annotations">
-        <div><p class="case-stamp">My role</p><p class="case-role">I built the evaluation tool, defined the annotation format and wrote the scoring rules.</p></div>
+        <div><p class="case-stamp">My role</p><p class="case-role">I built the evaluation tool, designed the annotation format and wrote the code that validates and scores the results.</p></div>
         <div class="case-copy">
-          <h2 id="annotations">I wanted to see the words behind the score</h2>
-          <p>A score alone doesn't tell a linguist which words to check. I asked each language model acting as a judge to point to the phrase, classify the error, explain it and suggest a correction.</p>
-          <p>My code checks the annotations and calculates the penalty. A failed request stays available for a retry. Otherwise, a missing answer could look like a translation with no errors.</p>
-          <p>From the ranking, I can open a message and see where the judges disagreed. If we change how much an error counts, I can recalculate the scores from the annotations we already have.</p>
+          <h2 id="annotations">What did the judge actually flag?</h2>
+          <p>If a judge calls a translation wrong, I want to see the words it objected to. I added a choice of judges to the evaluation form and gave them all the same job. Each judge marks the phrase, classifies the error, explains its severity and suggests a correction.</p>
+          <p>I separated that judgment from the arithmetic. My code checks the annotations and applies one set of penalty rules to every model. It keeps failed requests available for retry. Otherwise, a missing answer could look like a translation with no errors.</p>
+          <p>I can open a message from the ranking and compare the annotations side by side. If we decide a timing error deserves a heavier penalty, I recalculate the scores from the annotations we already have.</p>
         </div>
       </section>
       <section class="case-body" aria-labelledby="scoring-example">
@@ -66,11 +71,27 @@
         </div>
       </section>
       <section class="case-body" aria-labelledby="judges">
-        <div><p class="case-stamp">Results</p></div>
+        <div><p class="case-stamp">Judge comparison</p></div>
         <div class="case-copy">
-          <h2 id="judges">Where the judges disagreed</h2>
-          <p>I brought more than 100,000 judgments together in one table. Each judge had reviewed the same set of translations. They agreed on the weakest system overall. On individual messages, one could flag a critical error where another saw nothing wrong.</p>
-          <p>We could pull those messages out for review. In the ride chat study, I also checked whether a difference in one message still mattered after the other person replied.</p>
+          <h2 id="judges">Four judges, the same translations</h2>
+          <p>I had four language models judge the same set of about 26,000 translations from seven configurations. I brought roughly 105,000 judgments together in one table. That gave me four opinions on each message, all scored by the same code.</p>
+          <p>The judges generally agreed on which systems were strongest, and all four put the same one last. But two judges had also supplied translations. Each ranked its own model first. For the final comparison, I chose a judge that hadn't produced any of the translations we were comparing.</p>
+          <p>The picture changed when I opened individual messages. One judge would flag a critical error where another saw nothing wrong. We could pull those messages out for review and see exactly which words each judge had marked.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="completeness">
+        <div><p class="case-stamp">Reliability</p></div>
+        <div class="case-copy">
+          <h2 id="completeness">Did every translation get a verdict?</h2>
+          <p>Several batches from one experiment could compete for access to the same model. I set up a queue so they took turns. One experiment needed more than 150 runs to produce about 17,000 judgments. Every run finished successfully.</p>
+          <p>I checked completeness separately. A batch can finish even if an individual answer fails validation. Across more than a dozen experiments, I verified that every translation had a score.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="ties">
+        <div><p class="case-stamp">What came next</p></div>
+        <div class="case-copy">
+          <h2 id="ties">When the penalties tie</h2>
+          <p>Across 16 language directions, the two finalists received the same penalty on about 91% of roughly 6,200 matched messages. I wanted to know whether the differences that remained changed what a driver and passenger understood.</p>
           <a class="case-cta" href="ride-chat.html#views-heading">See how I tested both sides of a chat <span aria-hidden="true">↗</span></a>
         </div>
       </section>

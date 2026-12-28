@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I connected a feature brief to machine translation. Coordinators spent less time waiting for developers to supply a second version of the UI copy.">
+  <meta name="description" content="I connected a translator's brief to machine translation. Across about 220 tasks, the average wait for copy from developers fell by nearly 90%.">
   <title>One brief for linguists and AI | Yana Kolesnikova</title>
   <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -27,37 +27,52 @@
         <div>
           <p class="case-category">Translation workflow · Yango</p>
           <h1>One brief for linguists and AI</h1>
-          <p class="case-deck">Developers wrote UI copy in one language. Coordinators needed it in two. A translation task could sit for a day while the developer found time to write the second version.</p>
+          <p class="case-deck">Developers wrote UI copy in one language. Coordinators needed it in two. A task could sit for a day while someone found time to translate a few lines, and sometimes that meant moving a deadline.</p>
         </div>
         <figure class="case-plate">
           <span class="art-tile photo-cover photo-translation-handoff" aria-hidden="true"><span class="photo-print"><img class="snapshot" src="../assets/photos/round-window.webp" width="1000" height="750" alt="" decoding="async"></span><span class="photo-tape"></span></span>
           <figcaption class="case-result"><strong>Nearly 90%</strong> <span>less time waiting for copy from developers, on average.</span></figcaption>
         </figure>
       </div>
+      <nav class="case-metrics" aria-label="Results and how I measured them">
+        <a href="#handoff-times"><strong>≈23 hours</strong><span>less waiting per task on average</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#pipeline"><strong>92%</strong><span>of sampled tasks needed no follow-up with a developer</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#two-clocks"><strong>≈25 sec</strong><span>median from brief to translation</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+      </nav>
       <section class="case-body" aria-labelledby="handoff">
-        <div><p class="case-stamp">My role</p><p class="case-role">I connected two workflows I'd built and measured how long coordinators had to wait for the copy.</p></div>
+        <div><p class="case-stamp">My role</p><p class="case-role">I connected two workflows I'd built and measured how long coordinators waited for the second language version.</p></div>
         <div class="case-copy">
-          <h2 id="handoff">We already had a brief for the translator</h2>
-          <p>My <a href="context.html">context workflow</a> could already find the product task, a link to the design and someone who knew the feature. What if we gave the model the same brief we gave our linguists?</p>
-          <p>I connected the two workflows so translation starts as soon as the brief is ready. The model gets the original strings, the feature description and the glossary terms that match. To translate strings in batches and check that each translation was saved, I reused parts of my <a href="ui-translation.html">UI translation workflow</a>.</p>
-          <p>The workflow saves its progress in the task. If a batch stops halfway through, the next run picks up from the last completed step.</p>
+          <h2 id="handoff">The brief was ready before the translation</h2>
+          <p>A typical task had a handful of strings and a link to a code review. My <a href="context.html">context workflow</a> already followed the parent tasks back to the original feature request. It could find the user scenario, the person responsible and, sometimes, the screen design.</p>
+          <p>In one task, the copy belonged to a chart. Was it an error message? The design showed that the chart was working just fine. There was no data to plot yet.</p>
+          <p>I checked just over 200 tasks. The workflow had added a link to the design in about 17% of them.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="pipeline">
+        <div><p class="case-stamp">Implementation</p></div>
+        <div class="case-copy">
+          <h2 id="pipeline">What happens when the brief lands?</h2>
+          <p>As soon as the feature description appears in the task, the workflow looks up glossary terms and sends the model a batch of strings with the same brief the linguist sees.</p>
+          <p>My <a href="ui-translation.html">UI translation workflow</a> already handled term matching, batch translation and checks on each save. I reused those steps and recorded progress in the task. If a batch stops halfway through, the next run can pick up there.</p>
+          <p>In a sample of 50 automated tasks, the workflow saved a translation for every one of the roughly 190 strings. In 92% of those tasks, coordinators could move ahead without asking a developer for anything else.</p>
         </div>
       </section>
       <section class="case-body" aria-labelledby="handoff-times">
         <div><p class="case-stamp">Results</p></div>
         <div class="case-copy">
-          <h2 id="handoff-times">How long did coordinators have to wait?</h2>
-          <p>I compared two periods of equal length before and after the change. The average time a task spent waiting for a developer to provide the translation fell from about a day to under three hours.</p>
-          <p>I also checked a sample of tasks where the workflow had supplied the translation. In more than nine out of ten, the coordinator could move ahead without going back to the developer.</p>
+          <h2 id="handoff-times">How much time did a task spend waiting?</h2>
+          <p>I compared the histories of about 220 tasks across two periods of equal length. Before the change, a task spent an average of about 25½ hours waiting for a developer to supply the text. Afterward, the average was about 2½ hours.</p>
+          <p>That gave coordinators the copy nearly 23 hours sooner on average. I measured elapsed time between events in a task, so I can't infer how many hours of work a developer saved.</p>
         </div>
       </section>
       <section class="case-body" aria-labelledby="two-clocks">
         <div><p class="case-stamp">Timing</p></div>
         <div class="case-demo">
-          <h2 id="two-clocks">Why did I time it twice?</h2>
-          <p>For tasks the workflow translated automatically, I measured how long the whole process took and how much of that time went into translation.</p>
-          <details name="time"><summary>Start when the task opens</summary><p>The median was just over three minutes until the translated copy was ready. This includes finding the product context.</p></details>
-          <details name="time"><summary>Start when the brief is ready</summary><p>The median was under half a minute. That's how long the translation step took once it had the information it needed.</p></details>
+          <h2 id="two-clocks">How fast was the automatic translation?</h2>
+          <p>For the automated tasks, I used two starting points. Both clocks stopped when the translation was ready.</p>
+          <details name="time"><summary>Start when the task opens</summary><p><strong>About 3 minutes.</strong> This median includes the search for product context and the time it took to write the brief.</p></details>
+          <details name="time" open><summary>Start when the brief is ready</summary><p><strong>About 25 seconds.</strong> Once the brief was in place, translation started immediately. Around four in five of the nearly 60 tasks I timed took less than a minute from this point.</p></details>
+          <details name="time"><summary>Compare with the first coordinator action</summary><p><strong>In about 92% of cases, the translation was ready first.</strong> In a separate check, I could trace the first comment or status change in about 50 tasks. I compared that timestamp with the time the translation was saved.</p></details>
         </div>
       </section>
     </main>

@@ -37,11 +37,16 @@
           <figcaption class="case-result"><strong>1,749 chats</strong> <span>in the head-to-head comparison, with the same ride tasks scored for both finalists.</span></figcaption>
         </figure>
       </div>
+      <nav class="case-metrics" aria-label="Results and how I measured them">
+        <a href="#judge-heading"><strong>16</strong><span>language directions in the message comparison</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#replay"><strong>≈270</strong><span>more chats kept all key details with Model A than with the existing engine</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#waiting"><strong>30% vs. 13%</strong><span>of arrival and waiting exchanges flagged, existing engine vs. Model A</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+      </nav>
       <section class="case-body" aria-labelledby="case-heading">
         <div><p class="case-stamp">My role</p><p class="case-role">I designed the benchmark, wrote the Python pipeline and built the dashboards. I could open any flagged message and see which words the judge thought had changed the meaning.</p></div>
         <div class="case-copy">
           <h2 id="case-heading">The shortlist changed when I reversed the languages</h2>
-          <p>I started with six neural translation engines and ten language directions. DeepL led on all five metrics for Arabic to English. In the other direction, three engines each came first on a different measure. Those scores helped me decide which translations deserved a closer look.</p>
+          <p>I started with six neural translation engines and ten language directions. One engine led on all five metrics for Arabic to English. In the other direction, three engines each came first on a different measure. Those scores helped me decide which translations deserved a closer look.</p>
           <p>Then I read the chats. About two-thirds of the messages in the sample I used for the judging prompt were six words or fewer. There are several good ways to translate “where r u.” Scoring against one reference can make a perfectly usable answer look poor. I wrote a rubric for the details a driver or passenger actually needs.</p>
         </div>
       </section>
@@ -60,8 +65,8 @@
         <div class="case-copy">
           <h2 id="judge-heading">I tested the judges, too</h2>
           <p>For each message, I asked a large language model (LLM) to identify the words affected, classify the error and explain its severity. I saved the raw responses. My parser kept failed requests available for retry and excluded invalid annotations from the scores. That kept a missing verdict from looking like a clean translation.</p>
-          <p>I had four judges score the same 26,250 translations from seven configurations. Two judges had also supplied translations. Each ranked its own model first. All four agreed on the weakest configuration, but sometimes one called a message critical and another called it clean.</p>
-          <p>For the two finalists, I used a judge outside the candidate set and paired their translations message by message. On 5,588 of 6,174 matched messages, the penalties tied. I wanted to see whether a difference on one turn still mattered after the next person replied.</p>
+          <p>I compared four judges on the same translations. Two judges had also supplied translations, and each ranked its own model first. For the final comparison I chose a judge outside the candidate set.</p>
+          <p>I matched the translations from both finalists by message across 16 language directions. On 5,588 of 6,174 matched messages, the penalties tied. I wanted to see whether a difference on one turn still mattered after the next person replied.</p>
           <a class="case-cta" href="translation-scoring.html">Try changing the penalty for a timing error <span aria-hidden="true">↗</span></a>
         </div>
       </section>
@@ -77,9 +82,9 @@
         <div><p class="case-stamp">Offline results</p></div>
         <div class="case-copy">
           <h2 id="results-heading">Which model kept more ride details intact?</h2>
-          <p>I compared the finalists on 2,898 ride tasks that the judge could score in both versions of 1,749 chats. A chat counted once if the judge flagged at least one of those tasks as impaired.</p>
+          <p>I compared the finalists on 2,898 ride tasks that the judge could score in both versions of 1,749 chats. I counted each chat once if the judge found that the translation changed at least one important detail.</p>
           <table class="ride-results">
-            <caption>Chats with at least one impaired task</caption>
+            <caption>Chats where the judge flagged at least one task</caption>
             <thead><tr><th scope="col">Finalist</th><th scope="col">Flagged chats</th><th scope="col">Share</th></tr></thead>
             <tbody>
               <tr><th scope="row">Model A</th><td>433 of 1,749</td><td>24.8%</td></tr>
@@ -87,8 +92,29 @@
             </tbody>
           </table>
           <p>The gap was 3.5 percentage points in B's favor. I estimated a 95% interval of 1.5 to 5.4 points by resampling whole chats with both versions kept together.</p>
-          <p>We also replayed the current translation engine in a separate three-way comparison of 1,816 chats. Arrival and waiting stood out. Of 1,125 shared tasks in that category, the judge flagged 337 with the current engine and 147 with Model A. B had the lowest flagged share of chats overall.</p>
-          <p>I went back through a sample of flagged chats and pulled out examples for the team. In about a third of the cases I reviewed, the translation changed what someone was doing or how far along they were. “I'm on my way” and “I'm here” call for very different replies.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="replay">
+        <div><p class="case-stamp">Three-way comparison</p><p class="case-role">In this separate test, all three engines translated the same set of about 1,800 chats.</p></div>
+        <div class="case-copy">
+          <h2 id="replay">How often did every detail survive?</h2>
+          <p>We added the engine already in use and kept the names of all three systems hidden from the judge. This time we counted chats where every key detail survived. If the driver never answered a question in the original chat, the translation could still get full credit for preserving that uncertainty.</p>
+          <figure class="case-comparison">
+            <figcaption>Share of chats that kept all the important details</figcaption>
+            <div><span>Existing engine</span><meter min="0" max="100" value="63" aria-label="Existing engine">63%</meter><strong>63%</strong></div>
+            <div><span>Model A</span><meter min="0" max="100" value="78" aria-label="Model A">78%</meter><strong>78%</strong></div>
+            <div><span>Model B</span><meter min="0" max="100" value="81" aria-label="Model B">81%</meter><strong>81%</strong></div>
+          </figure>
+          <p>Model A preserved every key detail in about 270 more chats than the existing engine did. That's a difference of about 15 percentage points on the same conversations.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="waiting">
+        <div><p class="case-stamp">Error analysis</p></div>
+        <div class="case-copy">
+          <h2 id="waiting">“I'm on my way” and “I'm here”</h2>
+          <p>Arrival and waiting came up in roughly 1,100 of the 2,700 situations we scored. In those exchanges, the judge flagged a change in meaning about 30% of the time with the existing engine and 13% with Model A.</p>
+          <p>That one category accounted for about 56% of the difference in the number of flagged situations between the two systems. A chat could include several situations, so I counted each one separately here.</p>
+          <p>I reviewed about 80 chats where the judge flagged Model A and collected examples for the engineers working on the next version. In about a third, the translation changed the action itself or made it sound as if it had already happened. A passenger who thinks the driver is outside might walk out to look for a car that's still on its way.</p>
         </div>
       </section>
       <section class="case-body" aria-labelledby="outcome-heading">
@@ -98,7 +124,7 @@
           <p>I kept recorded ride outcomes hidden from the judge and joined them back after scoring. After setting aside chats about changing or canceling an order, 91.4% of historical rides completed when both reconstructions showed pickup agreement. When both left pickup open, 82.3% completed. The passengers and drivers had never seen the candidate translations, so that gap describes an association.</p>
           <p>There was uncertainty in the judge, too. On 30 of 220 duplicate pairs, it changed its answer about pickup agreement on identical text. I'd use a held-out bilingual review set to check those judgments. To measure a change in completed rides, I'd run a live test with both sides of each chat assigned to the same translation system.</p>
           <nav class="ride-sources" aria-label="Article and conference talk">
-            <a class="case-cta" href="https://yanotburn.substack.com/p/scoring-mt-by-business-outcome">Read the full article on Substack <span aria-hidden="true">↗</span></a>
+            <a class="case-cta" href="https://yanotburn.substack.com/p/scoring-mt-by-business-outcome">Read the full article <span aria-hidden="true">↗</span></a>
             <a class="case-cta" href="https://www.youtube.com/watch?v=IOUhUY0pVHI&amp;t=3028s">Watch the conference talk <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
