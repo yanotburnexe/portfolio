@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="At inDrive, I set up continuous localization for the Intercity Rides teams. I also worked with linguists to clean up the translation memories used by our iOS and Android apps.">
+  <meta name="description" content="I set up continuous localization at inDrive and worked with linguists to clean up translation memories in ten languages. Reusing the checked translations cut costs for those strings by 30%.">
   <title>Cleaning up translation memory for mobile | Yana Kolesnikova</title>
   <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -24,29 +24,44 @@
     <main id="main">
       <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
       <div class="case-intro">
-        <div><p class="case-category">Continuous localization · inDrive</p><h1>Cleaning up translation memory for mobile</h1><p class="case-deck">At inDrive, I set up continuous localization for the Intercity Rides teams. I also worked with linguists to clean up the translation memories used by our iOS and Android apps.</p></div>
+        <div>
+          <p class="case-category">Continuous localization · inDrive</p>
+          <h1>Cleaning up translation memory for mobile</h1>
+          <p class="case-deck">When a line of copy comes up again, a translation memory can fill in the translation from the last project. But what if the translation it remembers is wrong?</p>
+        </div>
         <figure class="case-plate">
           <div class="art-tile photo-cover photo-indrive-mobile-tm">
             <span class="photo-print"><img class="snapshot" src="../assets/photos/plush-capybara.webp" width="1000" height="750" alt="" decoding="async"></span>
             <span class="photo-tape" aria-hidden="true"></span>
           </div>
-          <figcaption class="case-result"><strong>iOS + Android</strong> <span>Translation memories reviewed across ten languages</span></figcaption>
+          <figcaption class="case-result"><strong>2</strong> <span>mobile platforms covered by the cleanup.</span></figcaption>
         </figure>
       </div>
-      <section class="case-body" aria-labelledby="case-heading">
-        <div><p class="case-stamp">My role</p><p class="case-role">I managed the GitHub and Crowdin setup for Intercity Rides and coordinated the review of our mobile translation memories across ten languages.</p></div>
+      <nav class="case-metrics" aria-label="Translation memory review and costs">
+        <a href="#errors"><strong>1 in 2</strong><span>segments had an issue before cleanup</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#review"><strong>10</strong><span>languages reviewed with linguists</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#reuse"><strong>30%</strong><span>lower costs for strings we could reuse</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+      </nav>
+      <section class="case-body" aria-labelledby="errors">
+        <div><p class="case-stamp">My role</p><p class="case-role">I coordinated the cleanup with linguists and set up continuous localization for the teams working on rides between cities.</p></div>
         <div class="case-copy">
-          <h2 id="case-heading">Continuous localization for Intercity Rides</h2>
-          <p>I configured the Intercity Rides teams' projects in Crowdin to sync product strings with GitHub. I added custom QA checks for glossary terms, tags and character limits.</p>
-          <p>I handled all questions from linguists on these projects. When a translator needed to know what a string referred to, I used LLMs to help find the relevant product context and shared it with them.</p>
-          <h2>Making mobile translations safe to reuse</h2>
-          <p>I used Xbench and Heartsome to find and remove mismatched source and target strings. A team of linguists and I reviewed the translation memories in ten languages. I resolved their queries and replaced the memories used by both mobile apps with the checked versions.</p>
-          <p>New projects could then start with matching translations already filled in. Linguists checked those suggestions in context before reusing them.</p>
+          <h2 id="errors">Which translations could we trust?</h2>
+          <p>About half the segments in our mobile translation memories had errors. Some entries even paired a source string with text in the wrong language. I removed those mismatches before we started proofreading.</p>
+          <p id="review">A team of linguists and I reviewed the remaining translations in ten languages. I answered their questions, corrected the entries and replaced the old memories in both mobile projects.</p>
+          <p id="reuse">We then set up new projects to fill in matching translations automatically. Linguists still checked the suggestions in context. For those strings, we only paid for proofreading, which brought the cost down by 30%.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="sync">
+        <div><p class="case-stamp">Continuous localization</p></div>
+        <div class="case-copy">
+          <h2 id="sync">What happens when the source changes?</h2>
+          <p>I set up each team's translation projects to sync strings with the code repository. I also added custom checks for glossary terms, tags and character limits.</p>
+          <p>I handled the questions translators raised on these projects. When it was unclear what a string referred to, I used language models to help me find the relevant product context and shared it with the linguists.</p>
         </div>
       </section>
     </main>
     <footer class="case-bottom">
-      <a class="case-next" href="mt-benchmark.html"><small>Next project</small><strong>Choosing an MT engine for each language pair</strong><span aria-hidden="true">→</span></a>
+      <a class="case-next" href="mt-benchmark.html"><small>Next project</small><strong>Shortlisting translation engines</strong><span aria-hidden="true">→</span></a>
       <a href="../index.html#work">Back to all projects</a>
     </footer>
   </div>

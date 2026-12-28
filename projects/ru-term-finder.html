@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Russian glossary can have exactly the phrase you need, with a different ending on every word. I built a small Python tool to find it.">
+  <meta name="description" content="Both words in a Russian glossary term can change their endings in a sentence. I built a small Python tool that catches those matches and shows translators where to check them.">
   <title>RU Term Finder | Yana Kolesnikova</title>
   <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -24,30 +24,55 @@
     <main id="main">
       <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
       <div class="case-intro">
-        <div><p class="case-category">Open source · Terminology</p><h1>RU Term Finder</h1><p class="case-deck">A Russian glossary can have exactly the phrase you need, with a different ending on every word. I built a small Python tool to find it.</p></div>
+        <div><p class="case-category">Open source · Terminology</p><h1>RU Term Finder</h1><p class="case-deck">Both words in a Russian glossary term can change their endings in a sentence. I built a small Python tool that catches those matches and shows translators where to check them.</p></div>
         <figure class="case-plate">
           <div class="art-tile photo-cover photo-ru-term-finder">
             <span class="photo-print"><img class="snapshot" src="../assets/photos/blue-planter.webp" width="1000" height="459" alt="" decoding="async"></span>
             <span class="photo-tape" aria-hidden="true"></span>
           </div>
-          <figcaption>Matching inflected Russian terms</figcaption>
+          <figcaption>Offline glossary lookup for translators</figcaption>
         </figure>
       </div>
       <section class="case-body" aria-labelledby="case-heading">
-        <div><p class="case-stamp">My role</p><p class="case-role">I built the command-line tool and wrote the Russian and English examples.</p></div>
-        <div class="case-copy"><h2 id="case-heading">From a glossary entry to a match in the text</h2>
-          <p>A translator gives the tool a Russian source text and a bilingual CSV glossary. The tool finds inflected phrases and returns the original wording, its position in the text and the glossary translation.</p>
-<p>The glossary can contain terms of two to eight words. After installation, the search runs offline. You can open the results in a spreadsheet and check the surrounding sentence before accepting a suggestion.</p>
-          <a class="case-cta" href="https://github.com/yanotburnexe/ru-term-finder">See the code and try the sample <span aria-hidden="true">↗</span></a>
+        <div><p class="case-stamp">My role</p><p class="case-role">I wrote the command-line tool, the matching rules and the examples in Russian and English.</p></div>
+        <div class="case-copy">
+          <h2 id="case-heading">How do you find a term when both endings change?</h2>
+          <p>Say your glossary lists <span lang="ru">повышенный спрос</span> (<em>high demand</em>). The text says <span lang="ru">из-за повышенного спроса</span> (<em>because of high demand</em>). In Russian, <span lang="ru">из-за</span> puts both words in the genitive case. An exact search for the glossary entry misses them.</p>
+          <p>I use morphological analysis to work out what each word is doing in the sentence. The tool tags its part of speech in context, then looks up its dictionary form, or lemma. It does this for the glossary too. The words have to match in order, by both lemma and grammatical category.</p>
+          <p>That second check matters. A festival can <em>increase demand</em> even if demand is still quite low. Suggesting <em>high demand</em> there would change the meaning.</p>
         </div>
       </section>
       <section class="case-body" aria-labelledby="example-heading">
-      <div><p class="case-stamp">Try the example</p></div>
-      <div class="case-demo"><h2 id="example-heading">Which phrase matches the glossary?</h2><p>The sample glossary translates <span lang="ru">повышенный спрос</span> as <em>high demand</em>. Open each phrase to see the lookup result.</p>
-      <details name="example"><summary><span lang="ru">из-за повышенного спроса</span></summary><p>Match. <span lang="ru">Повышенного спроса</span> is the inflected form of the glossary entry. The phrase means “because of high demand.”</p></details>
-<details name="example"><summary><span lang="ru">фестивали повысили спрос</span></summary><p>No match. Here <span lang="ru">повысили</span> is a verb. The sentence means “the festivals increased demand.” Using “high demand” would change the sentence.</p></details>
-      </div>
-    </section>
+        <div><p class="case-stamp">Try the sample</p><p class="case-role">Two glossary entries, three sentences. Open each one to see what the tool found.</p></div>
+        <div class="case-demo">
+          <h2 id="example-heading">Which two sentences get a match?</h2>
+          <p>The glossary contains <span lang="ru">повышенный спрос</span> (<em>high demand</em>) and <span lang="ru">бонусная программа</span> (<em>rewards program</em>).</p>
+          <details name="example">
+            <summary><span lang="ru">Билеты закончились из-за повышенного спроса.</span></summary>
+            <p><strong>Match.</strong> Tickets sold out because of <em>high demand</em>.</p>
+            <p><span lang="ru">повышенного спроса</span> → <span lang="ru">повышенный спрос</span><br>Adjective + noun. Both endings changed, and both words map back to the glossary entry.</p>
+          </details>
+          <details name="example">
+            <summary><span lang="ru">Мы обновили условия бонусной программы.</span></summary>
+            <p><strong>Match.</strong> We updated the terms of the <em>rewards program</em>.</p>
+            <p><span lang="ru">бонусной программы</span> → <span lang="ru">бонусный</span> + <span lang="ru">программа</span><br>The adjective's dictionary form is masculine. The tool also analyzes the feminine form <span lang="ru">бонусная</span> in the glossary, so the two phrases still match.</p>
+          </details>
+          <details name="example">
+            <summary><span lang="ru">Летние фестивали повысили спрос на билеты.</span></summary>
+            <p><strong>No match.</strong> Summer festivals <em>increased demand</em> for tickets.</p>
+            <p><span lang="ru">повысили спрос</span> → <span lang="ru">повысить</span> + <span lang="ru">спрос</span><br>Verb + noun. The first word describes what the festivals did. The glossary expects an adjective describing demand, so the tool skips the phrase.</p>
+          </details>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="output">
+        <div><p class="case-stamp">Using the results</p></div>
+        <div class="case-copy">
+          <h2 id="output">A second check for translators</h2>
+          <p>Give the tool a Russian text file and a bilingual CSV glossary with entries of two to eight words. After installation, it runs offline. Each result includes the original wording, its character positions, the glossary entry and the suggested translation.</p>
+          <p>Grammar can rule out a false match, but two meanings of the same noun can look identical. I keep the original wording in the results so you can check the sentence before using the translation.</p>
+          <a class="case-cta" href="https://github.com/yanotburnexe/ru-term-finder">See the code and run the sample <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </main>
     <footer class="case-bottom">
       <a class="case-next" href="context.html"><small>Next project</small><strong>Context for UI translators</strong><span aria-hidden="true">→</span></a>

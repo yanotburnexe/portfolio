@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A linguist could find and fix an error in the editor, then have to record it again in a spreadsheet. I brought those steps together in Crowdin.">
-  <title>Scoring translation quality inside Crowdin | Yana Kolesnikova</title>
+  <meta name="description" content="I designed a quality index with 11 criteria for more than 20 markets. Reviewers could correct a translation and score it in the same editor.">
+  <title>Scoring translation quality in the editor | Yana Kolesnikova</title>
   <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="case.css">
@@ -24,21 +24,27 @@
     <main id="main">
       <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
       <div class="case-intro">
-        <div><p class="case-category">Linguistic QA · inDrive</p><h1>Scoring translation quality inside Crowdin</h1><p class="case-deck">A linguist could find and fix an error in the editor, then have to record it again in a spreadsheet. I brought those steps together in Crowdin.</p></div>
+        <div>
+          <p class="case-category">Linguistic QA · inDrive</p>
+          <h1>Scoring translation quality in the editor</h1>
+          <p class="case-deck">A linguist could find and fix an error in the editor, then have to record it again in a spreadsheet. I set up the editor to generate a quality report from the notes linguists made as they worked.</p>
+        </div>
         <figure class="case-plate">
           <div class="art-tile photo-cover photo-indrive-quality-index">
             <span class="photo-print"><img class="snapshot" src="../assets/photos/gallery-visitor.webp" width="1000" height="750" alt="" decoding="async"></span>
             <span class="photo-tape" aria-hidden="true"></span>
           </div>
-          <figcaption>Linguistic quality assessment</figcaption>
+          <figcaption class="case-result"><strong>20+</strong> <span>markets where we used the same index to track translation quality.</span></figcaption>
         </figure>
       </div>
       <section class="case-body" aria-labelledby="case-heading">
-        <div><p class="case-stamp">My role</p><p class="case-role">I configured the quality criteria, severity weights and scoring rules in the Crowdin LQA plugin.</p></div>
+        <div><p class="case-stamp">My role</p><p class="case-role">I designed our Linguistic Quality Index and set up the scoring rules in the translation editor.</p></div>
         <div class="case-copy">
-          <h2 id="case-heading">One review produces both a correction and a score</h2>
-          <p>I designed our 11-criterion quality index and mapped its criteria to the errors a reviewer could mark in the editor. Each severity level carried a different penalty. That let us use the same scoring rules across reviews.</p>
-          <p>During a review, the linguist could mark an error, choose its severity and correct the translation in place. Crowdin then calculated the final score and generated a report showing the errors behind it. The team could follow up on a specific correction without reconciling a separate spreadsheet.</p>
+          <h2 id="case-heading">How do you compare reviews across markets?</h2>
+          <p>I broke our quality assessment down into 11 criteria. For each one, I mapped the types of errors linguists could flag in the editor. I also assigned a penalty to each severity level, so two reviews with the same number of errors could have different scores.</p>
+          <p>During a review, a linguist selected the error type and severity and corrected the text in place. The editor calculated the score and generated a report showing which errors contributed to it.</p>
+          <p>We used the index to track translation quality across 20+ markets. If a team wanted to understand a score, they could go back to the individual corrections.</p>
+          <a class="case-cta" href="indrive-tone.html">How reviews led us to rethink tone in Spanish <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>

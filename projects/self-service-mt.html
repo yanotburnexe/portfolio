@@ -34,7 +34,7 @@
             <span class="photo-print"><img class="snapshot" src="../assets/photos/tall-cactus.webp" width="780" height="1700" alt="" decoding="async"></span>
             <span class="photo-tape" aria-hidden="true"></span>
           </div>
-          <figcaption class="case-result"><strong>39 test files</strong> <span>translated from English to French and downloaded in an end-to-end test with a live model.</span></figcaption>
+          <figcaption class="case-result"><strong>39/39</strong> <span>test cases completed the full workflow with a live model, from upload to download.</span></figcaption>
         </figure>
       </div>
       <section class="case-body" id="architecture" aria-labelledby="architecture-heading">
@@ -51,7 +51,7 @@
             </li>
             <li>
               <div class="service-node"><strong>Go API</strong><span>Checks access and file limits, records the job and queues it for translation.</span></div>
-              <div class="service-resource"><strong>PostgreSQL + file storage</strong><span>The database tracks jobs, segments and asset versions. The files are stored separately.</span></div>
+              <div class="service-resource"><strong>Database + file storage</strong><span>The database tracks jobs, segments and asset versions. The files are stored separately.</span></div>
             </li>
             <li>
               <div class="service-node"><strong>Python worker</strong><span>Extracts paragraphs, cells or subtitle cues, translates them in batches and puts them back in the document.</span></div>
@@ -76,8 +76,9 @@
       <section class="case-body" aria-labelledby="document-heading">
         <div><p class="case-stamp">Document QA</p></div>
         <div class="case-copy">
-          <h2 id="document-heading">A glossary term, a placeholder and a Word table</h2>
-          <p>I tested a Russian-to-English Word document with a table and three glossary terms. One was <span lang="ru">«путевой лист»</span>, which the test glossary specified as <em>waybill</em>. The downloaded draft used all three terms, kept the table and bold text, and left <code>{fleet_name}</code> and <code>15%</code> intact.</p>
+          <h2 id="document-heading">What the file checks missed</h2>
+          <p>I ran 39 local end-to-end tests with sample files and a live model. The service translated all 39 files from English into French. I could download every rebuilt file. I still needed to check what the translations actually said.</p>
+          <p>In a separate Russian-to-English test, I used a document with a table and three glossary terms. One was <span lang="ru">«путевой лист»</span>, which the test glossary specified as <em>waybill</em>. The downloaded draft used all three terms, kept the table and bold text, and left <code>{fleet_name}</code> and <code>15%</code> intact.</p>
           <p>One phrase still needed an editor. The model translated <span lang="ru">«условная надбавка»</span> as <em>conditional surcharge</em>. The example described a hypothetical charge. The file and terminology checks had passed, but that distinction changed the meaning.</p>
         </div>
       </section>
@@ -91,7 +92,7 @@
           </details>
           <details>
             <summary>A translation outgrows its slide</summary>
-            <p>In one presentation, a longer Russian paragraph overlapped the Arabic line below. I added text fitting for supported PowerPoint text boxes. It keeps the box in place and flags changed slides for a visual check.</p>
+            <p>In one presentation, a longer Russian paragraph overlapped the Arabic line below. I added text fitting for supported slide text boxes. It keeps the box in place and flags changed slides for a visual check.</p>
           </details>
           <details>
             <summary>The team wants to reuse an edit</summary>
@@ -101,7 +102,7 @@
       </section>
     </main>
     <footer class="case-bottom">
-      <a class="case-next" href="indrive-quality-index.html"><small>Next project</small><strong>Scoring translation quality inside Crowdin</strong><span aria-hidden="true">→</span></a>
+      <a class="case-next" href="indrive-quality-index.html"><small>Next project</small><strong>Scoring translation quality in the editor</strong><span aria-hidden="true">→</span></a>
       <a href="../index.html#work">Back to all projects</a>
     </footer>
   </div>

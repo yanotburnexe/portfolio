@@ -30,15 +30,33 @@
             <span class="photo-print"><img class="snapshot" src="../assets/photos/studio-windows.webp" width="1000" height="1333" alt="" decoding="async"></span>
             <span class="photo-tape" aria-hidden="true"></span>
           </div>
-          <figcaption class="case-result"><strong>SRX</strong> <span>custom segmentation rules in Crowdin</span></figcaption>
+          <figcaption class="case-result"><strong>3</strong> <span>custom rules for questions, lists and section headings.</span></figcaption>
         </figure>
       </div>
       <section class="case-body" aria-labelledby="case-heading">
-        <div><p class="case-stamp">My role</p><p class="case-role">I wrote custom Segmentation Rules eXchange (SRX) rules for help content in Crowdin.</p></div>
+        <div><p class="case-stamp">My role</p><p class="case-role">I wrote three rules in the Segmentation Rules eXchange (SRX) format for our help articles.</p></div>
         <div class="case-copy">
           <h2 id="case-heading">Where should a translation segment end?</h2>
-          <p>Crowdin uses segment boundaries to decide which pieces of a document a translator can edit and which pieces to store in translation memory. Turning segmentation off kept the article together, but a small edit could then make a whole block harder to reuse.</p>
-          <p>I set line breaks as boundaries between FAQ questions and answers. I also protected list numbers and bullets from unwanted splits and extracted section headings as separate strings. Translators could review the question, answer and heading individually. When a help article changed, the unchanged pieces were still available for reuse.</p>
+          <p>Imagine changing just the answer to a frequently asked question. If the editor stores the question and answer together, you've also lost the exact match for a question nobody touched.</p>
+          <p>I made the editor split FAQ entries at line breaks and extract each section heading as a separate string. For lists, I needed the opposite behavior. I kept each number or bullet together with the text that followed it.</p>
+          <p>Translators could then edit an answer on its own and reuse the question from translation memory the next time it came up.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="segments">
+        <div><p class="case-stamp">Illustrative example</p></div>
+        <div class="case-demo">
+          <h2 id="segments">One FAQ, two ways to split it</h2>
+          <p>Each row represents one editable segment. Compare what happens to the list number and the question.</p>
+          <details name="split" open>
+            <summary>Before the rules</summary>
+            <p><strong>A</strong> · 1.</p>
+            <p><strong>B</strong> · Where is my receipt? Check your email.</p>
+          </details>
+          <details name="split">
+            <summary>After the rules</summary>
+            <p><strong>A</strong> · 1. Where is my receipt?</p>
+            <p><strong>B</strong> · Check your email.</p>
+          </details>
         </div>
       </section>
     </main>

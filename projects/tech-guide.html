@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Localization teams work with everything from plural rules to release automation. I put together a self-study course for people who want to understand the technical side of the job.">
+  <meta name="description" content="I put together a free, self-paced guide for translators and localization managers who want to understand the technical side of their work. You can start with the problem on your screen.">
   <title>Tech skills for localization &amp; i18n | Yana Kolesnikova</title>
   <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -24,24 +24,60 @@
     <main id="main">
       <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
       <div class="case-intro">
-        <div><p class="case-category">Open resource · Education</p><h1>Tech skills for localization &amp; i18n</h1><p class="case-deck">Localization teams work with everything from plural rules to release automation. I put together a self-study course for people who want to understand the technical side of the job.</p></div>
+        <div><p class="case-category">Open resource · Education</p><h1>Tech skills for localization &amp; i18n</h1><p class="case-deck">I put together a free, self-paced guide for translators and localization managers who want to understand the technical side of their work. You can start with the problem on your screen.</p></div>
         <figure class="case-plate">
           <div class="art-tile photo-cover photo-tech-guide">
             <span class="photo-print"><img class="snapshot" src="../assets/photos/paper-lanterns.webp" width="1000" height="750" alt="" decoding="async"></span>
             <span class="photo-tape" aria-hidden="true"></span>
           </div>
-          <figcaption class="case-result"><strong>20</strong> <span>self-paced modules in the open guide</span></figcaption>
+          <figcaption><a href="https://yanotburnexe.github.io/loc-tech-guide/">Open the guide <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
-      <section class="case-body" aria-labelledby="case-heading">
-        <div><p class="case-stamp">My role</p><p class="case-role">I curated the reading list, organized the modules and contributed practical articles.</p></div>
-        <div class="case-copy"><h2 id="case-heading">Start with the problem in front of you</h2>
-          <p>The guide has 20 modules and more than 85 resources. Someone investigating a missing plural form can start with ICU MessageFormat and CLDR. Someone setting up continuous localization can skip to Git, translation management system APIs and event-driven workflows.</p>
-<p>I mixed technical references with articles about decisions people actually make at work. My own contributions cover linguistic QA, machine translation evaluation and the handoff between Figma and a translation management system. Each module is open to read at your own pace.</p>
-          <a class="case-cta" href="https://yanotburnexe.github.io/loc-tech-guide/">Explore the self-study guide <span aria-hidden="true">↗</span></a>
+      <nav class="case-metrics" aria-label="Explore the guide">
+        <a href="#modules"><strong>20</strong><span>self-paced modules</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#reading"><strong>85+</strong><span>resources to learn from</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#articles"><strong>6</strong><span>articles I wrote for the community</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+      </nav>
+      <section class="case-body" aria-labelledby="modules">
+        <div><p class="case-stamp">My role</p><p class="case-role">I designed the learning path, selected the resources and wrote six of the articles in the guide.</p></div>
+        <div class="case-copy">
+          <h2 id="modules">Where do you start when a plural form goes missing?</h2>
+          <p>A translator might see one version of a message in the editor and another in the app. To work out why, it helps to know how the app picks a plural form. I put the <a href="https://yanotburnexe.github.io/loc-tech-guide/#icu">plural rules and message syntax</a> in one module, so you can look up that specific question.</p>
+          <p id="reading">I organized the guide into 20 modules with more than 85 resources. If you're setting up <a href="https://yanotburnexe.github.io/loc-tech-guide/#continuous">continuous localization</a>, you can follow a string from a code change into the translation editor. From there, you can go deeper into version control and APIs.</p>
+          <a class="case-cta" href="https://yanotburnexe.github.io/loc-tech-guide/">Browse all 20 modules <span aria-hidden="true">↗</span></a>
         </div>
       </section>
-      
+      <section class="case-body" aria-labelledby="articles">
+        <div><p class="case-stamp">Community writing</p><p class="case-role">The guide is open to everyone. Some articles may ask you to sign in.</p></div>
+        <div class="case-demo">
+          <h2 id="articles">Six articles from my own work</h2>
+          <p>I paired technical references with decisions I've had to make on localization projects. Pick a question to find the relevant reading.</p>
+          <details name="reading-list">
+            <summary>How do I check a translation in the app?</summary>
+            <p>My <a href="https://medium.com/@kolesnikova.yana.s/localization-quality-assurance-lqa-37d4f1b3f8ac">practical guide to linguistic QA</a> covers screenshot automation, functional testing and working with developers to catch issues on screen.</p>
+          </details>
+          <details name="reading-list">
+            <summary>Can I trust an automatic translation score?</summary>
+            <p>In <a href="https://www.linkedin.com/pulse/can-machine-tell-sentence-feels-right-informal-guide-mt-kolesnikova-0ydyf/">Can a machine tell if a sentence feels right?</a> I explain what the metrics measure and where a linguist's judgment comes in.</p>
+          </details>
+          <details name="reading-list">
+            <summary>Which routine tasks could I automate?</summary>
+            <p>I wrote about <a href="https://www.linkedin.com/pulse/using-ai-automate-routine-localization-tasks-yana-kolesnikova-vrdof/">using AI for recurring localization tasks</a> and how to pick a first workflow to try.</p>
+          </details>
+          <details name="reading-list">
+            <summary>How do I choose a translation plugin?</summary>
+            <p>I <a href="https://www.linkedin.com/pulse/finding-plugin-figma-i-like-best-yana-kolesnikova-jfuhf/">compared plugins for design files</a> and wrote about which one I preferred after trying them in my own work.</p>
+          </details>
+          <details name="reading-list">
+            <summary>How do translations get back into a design?</summary>
+            <p>In my <a href="https://www.linkedin.com/pulse/automating-variable-translation-yana-kolesnikova-1v5bf/">walkthrough on translating design variables</a>, I explain how I connected the design file to a translation management system and automated the handoff.</p>
+          </details>
+          <details name="reading-list">
+            <summary>How friendly is too friendly?</summary>
+            <p>In <a href="https://multilingual.com/magazine/september-2025/a-user-experience-approach-to-tone-of-voice-adaptation/">my article on adapting tone of voice</a>, I show how feedback from Spanish speakers changed the guidance we gave translators.</p>
+          </details>
+        </div>
+      </section>
     </main>
     <footer class="case-bottom">
       <a class="case-next" href="ride-chat.html"><small>Next project</small><strong>Will the driver know where to go?</strong><span aria-hidden="true">→</span></a>

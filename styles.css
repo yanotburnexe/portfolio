@@ -241,7 +241,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .photo-mt-benchmark { --mat: #ecd698; --ink-art: url("assets/ink/context.svg"); --focal: 50% 55%; --turn: 1.5deg; --tape-x: 27%; }
 .photo-continuous-localization { --mat: #e6bcc5; --ink-art: url("assets/ink/tone.svg"); --focal: 50% 45%; --turn: -2.1deg; --tape-x: 69%; }
 .photo-yango-tms-tender { --mat: #f0cbb2; --ink-art: url("assets/ink/routing.svg"); --focal: 50% 55%; --turn: 2.2deg; --tape-x: 45%; }
-.photo-karuna-team-guide { --mat: #e6bcc5; --ink-art: url("assets/ink/tone.svg"); --focal: 50% 53%; --turn: 1.5deg; --tape-x: 63%; }
+.photo-indrive-help-mt { --mat: #e6bcc5; --ink-art: url("assets/ink/tone.svg"); --focal: 50% 53%; --turn: 1.5deg; --tape-x: 63%; }
 .photo-tech-guide { --mat: #d5c9e6; --ink-art: url("assets/ink/judge.svg"); --focal: 50% 49%; --turn: -2.6deg; --tape-x: 39%; }
 .index-row .photo-cover { border-color: #b7afa2; border-radius: 2px; }
 .index-row .photo-print { box-shadow: 0 1px 2px #33271f38; }

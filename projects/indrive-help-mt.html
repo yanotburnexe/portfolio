@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A good translation of a help article has to get the steps right. I wanted to know which languages gave our editors a useful first draft and where they were better off translating from scratch.">
+  <title>Which languages were ready for machine translation? | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #f4ddcb">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Machine translation research · inDrive</p>
+          <h1>Which languages were ready for machine translation?</h1>
+          <p class="case-deck">A good translation of a help article has to get the steps right. I wanted to know which languages gave our editors a useful first draft and where they were better off translating from scratch.</p>
+        </div>
+        <figure class="case-plate">
+          <div class="art-tile photo-cover photo-indrive-help-mt">
+            <span class="photo-print"><img class="snapshot" src="../assets/photos/sleeping-cat.webp" width="1000" height="750" alt="" decoding="async"></span>
+            <span class="photo-tape" aria-hidden="true"></span>
+          </div>
+          <figcaption class="case-result"><strong>50%</strong> <span>lower costs for translating help articles in two languages after we adapted the model.</span></figcaption>
+        </figure>
+      </div>
+      <nav class="case-metrics" aria-label="How we evaluated machine translation for help articles">
+        <a href="#sample"><strong>≈1,700</strong><span>words in the evaluation sample</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#scores"><strong>3</strong><span>metrics compared by language</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+        <a href="#adaptation"><strong>2</strong><span>languages with an adapted model</span><span class="metric-arrow" aria-hidden="true">↓</span></a>
+      </nav>
+      <section class="case-body" aria-labelledby="sample">
+        <div><p class="case-stamp">My role</p><p class="case-role">I designed the sample and compared the translations by language. Our team then trained the model on previously translated help articles.</p></div>
+        <div class="case-copy">
+          <h2 id="sample">One sample, a separate decision for each language</h2>
+          <p>We had about 19,400 words of help content. I used the size of that collection, a confidence level and a margin of error to work out how much text to sample. That gave us roughly 1,700 words to translate into each language.</p>
+          <p>Using the same articles meant we could compare the results without changing the mix of questions and instructions from one language to the next.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="scores">
+        <div><p class="case-stamp">Reading the scores</p></div>
+        <div class="case-demo">
+          <h2 id="scores">What can a score tell an editor?</h2>
+          <p>I compared each machine translation with a human reference. Open a metric to see what it picked up.</p>
+          <details name="help-metric">
+            <summary>BLEU · Shared wording</summary>
+            <p>How many words and phrases also appear in the reference? A perfectly good paraphrase can score poorly here.</p>
+          </details>
+          <details name="help-metric">
+            <summary>hLEPOR · Length and word order</summary>
+            <p>This score takes account of word matches, differences in length and how far words move. I used it to help shortlist languages for post-editing.</p>
+          </details>
+          <details name="help-metric">
+            <summary>Word error rate · Edits</summary>
+            <p>How many words would you need to insert, delete or replace to reproduce the reference? An editor may choose a different, equally valid wording, so this measure alone can't tell us how long the job will take.</p>
+          </details>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="adaptation">
+        <div><p class="case-stamp">Team result</p></div>
+        <div class="case-copy">
+          <h2 id="adaptation">What changed for two languages</h2>
+          <p>Once I had a shortlist, our team trained the engine on translation memories made from help articles that linguists had already translated. We did this for two languages. Translation costs for help content in those languages fell by half.</p>
+          <p>I later built a <a href="indrive-mt-evaluator.html">desktop evaluation tool</a> so localization managers could compare translations sentence by sentence without running a script.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="continuous-localization.html"><small>Next project</small><strong>From a pull request to a translation task</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

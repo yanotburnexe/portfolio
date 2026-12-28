@@ -30,21 +30,28 @@
             <span class="photo-print"><img class="snapshot" src="../assets/photos/frog-light.webp" width="1000" height="459" alt="" decoding="async"></span>
             <span class="photo-tape" aria-hidden="true"></span>
           </div>
-          <figcaption class="case-result"><strong>MT</strong> <span>sentence-level evaluation in a desktop app</span></figcaption>
+          <figcaption class="case-result"><strong>3</strong> <span>metrics for comparing translations one segment at a time.</span></figcaption>
         </figure>
       </div>
-      <section class="case-body" aria-labelledby="case-heading">
-        <div><p class="case-stamp">My role</p><p class="case-role">I evaluated machine translation for help content and built a desktop interface for comparing translation outputs.</p></div>
+      <section class="case-body" aria-labelledby="short-strings">
+        <div><p class="case-stamp">My role</p><p class="case-role">I built a desktop interface for localization managers and a separate tool for running model-based evaluations in batches.</p></div>
         <div class="case-copy">
-          <h2 id="case-heading">Moving from a one-off study to a usable tool</h2>
-          <p>In an inDrive study of self-help content, I sampled roughly 1,689 words and evaluated translations by language using BLEU, hLEPOR and word error rate. The scores helped narrow down where machine translation followed by human editing was worth testing.</p>
-          <p>I later built a Tkinter interface that could load a CSV, spreadsheet or text file, display sentence-level scores and export a report. I added smoothing for short segments so a single-word result would be easier to interpret.</p>
-          <p>For a deeper assessment, I integrated COMETKiwi in a separate tool with batch processing. A localization manager could run the faster metrics first and use the model-based assessment when a closer look was needed.</p>
+          <h2 id="short-strings">How can a correct translation score zero?</h2>
+          <p>BLEU looks for sequences of words that a translation shares with a human reference. A one-word button label has no two-word sequences to compare. In our script, that could bring the score down to zero even when the word matched.</p>
+          <p>I added smoothing to the BLEU calculation for short strings. I also built a desktop app around the script. A manager could open a spreadsheet, CSV or text file, inspect BLEU, hLEPOR and word error rate for each segment, then export a report.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="meaning">
+        <div><p class="case-stamp">Batch evaluation</p></div>
+        <div class="case-copy">
+          <h2 id="meaning">What if the wording is different?</h2>
+          <p>Two translators can express the same idea in different words. A low overlap score alone won't tell a manager whether the meaning changed.</p>
+          <p>For that second check, I integrated a model that evaluates a translation against its source without needing a human reference. I kept it in a separate tool that processes segments in batches, so managers could run the faster checks first and decide which results deserved a closer look.</p>
         </div>
       </section>
     </main>
     <footer class="case-bottom">
-      <a class="case-next" href="continuous-localization.html"><small>Next project</small><strong>From a pull request to a translation task</strong><span aria-hidden="true">→</span></a>
+      <a class="case-next" href="indrive-help-mt.html"><small>Next project</small><strong>Which languages were ready for machine translation?</strong><span aria-hidden="true">→</span></a>
       <a href="../index.html#work">Back to all projects</a>
     </footer>
   </div>
