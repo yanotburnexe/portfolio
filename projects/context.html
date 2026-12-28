@@ -25,14 +25,23 @@
       <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
       <div class="case-intro">
         <div><p class="case-category">Workflow automation · Yango</p><h1>Context for UI translators</h1><p class="case-deck">When code added new UI strings, a bot opened a localization task. A coordinator could spend hours figuring out what the feature actually did.</p></div>
-        <figure class="case-plate"><div class="art-tile photo-cover photo-context"><span class="photo-print"><img class="snapshot" src="../assets/photos/roof-and-bougainvillea.webp" width="1000" height="750" alt="" decoding="async"></span><span class="photo-tape" aria-hidden="true"></span></div><figcaption>Context for one string at a time</figcaption></figure>
+        <figure class="case-plate"><div class="art-tile photo-cover photo-context"><span class="photo-print"><img class="snapshot" src="../assets/photos/roof-and-bougainvillea.webp" width="1000" height="750" alt="" decoding="async"></span><span class="photo-tape" aria-hidden="true"></span></div><figcaption class="case-result"><strong>Under 30 sec</strong> <span>median time from task creation to a brief for the translator</span></figcaption></figure>
       </div>
       <section class="case-body" aria-labelledby="case-heading">
         <div><p class="case-stamp">My role</p><p class="case-role">I traced the missing context to product tasks and built the workflow that retrieved it.</p></div>
         <div class="case-copy"><h2 id="case-heading">Getting the brief to the translator</h2>
           <p>The development tasks often linked to a product task where someone had already explained the feature. I built a workflow to follow those links and retrieve relevant examples from past notes. The draft for each string could explain where it appeared, what a placeholder stood for and who would see it.</p>
-<p>Coordinators reviewed the drafts where they already worked. During rollout, task preparation time fell from 5.2 to 2.6 hours per task. I also compared each generated note with the coordinator's first revision. Looking at edits by audience helped me distinguish a change in meaning from a small wording fix. Ksenia Lykina and I presented this work together at GenAI in Localization.</p>
+          <p>Coordinators reviewed the drafts where they already worked. During rollout, task preparation time fell from 5.2 to 2.6 hours per task. I also compared each generated note with the coordinator's first revision. Looking at edits by audience helped me distinguish a change in meaning from a small wording fix. Ksenia Lykina and I presented this work together at GenAI in Localization.</p>
           <a class="case-cta" href="https://www.youtube.com/watch?v=gwQ-w7lKkNg">Watch our conference talk <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="sources-heading">
+        <div><p class="case-stamp">The next version</p></div>
+        <div class="case-copy">
+          <h2 id="sources-heading">Who can actually answer the question?</h2>
+          <p>The person who added the string might know where it appears, but someone else may have decided which markets get the feature. I wanted the coordinator to know who to ask about the rollout.</p>
+          <p>I extended the search beyond direct links. It looks through product tasks and documentation in two languages, then checks that the product, audience and feature match. Translators get a short explanation in English. Coordinators also see the supporting quotes, likely markets and suggested contacts.</p>
+          <p>If someone adds a detail to the request and runs the workflow again, only the generated section changes. Their edits stay put.</p>
         </div>
       </section>
       <section class="case-body" aria-labelledby="example-heading">
@@ -42,6 +51,18 @@
 <details name="example"><summary>See the string with context</summary><p>“Trips” labels a count on the driver's earnings screen. The note tells the translator who sees it and prompts them to check the plural forms the count needs.</p></details>
       </div>
     </section>
+      <section class="case-body" aria-labelledby="followups">
+        <div><p class="case-stamp">What I checked</p></div>
+        <div class="case-copy">
+          <h2 id="followups">How often did a task come back?</h2>
+          <p>I checked tasks where a coordinator asked a question and someone replied directly. In roughly nine out of ten, the person who answered was already on the suggested contact list.</p>
+          <p>I also compared similar periods before and after rollout. The share of tasks coordinators sent back for more information in the first week fell from about a third to a quarter. That comparison can't tell us how much of the change came from the brief alone.</p>
+          <nav class="ride-sources" aria-label="More on translation context">
+            <a class="case-cta" href="https://yanotburn.substack.com/p/we-found-the-context-our-localization">Read the full story on Substack <span aria-hidden="true">↗</span></a>
+            <a class="case-cta" href="translation-handoff.html">How I reused the brief for machine translation <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </section>
     </main>
     <footer class="case-bottom">
       <a class="case-next" href="indrive-tone.html"><small>Next project</small><strong>How should inDrive sound in Latin American Spanish?</strong><span aria-hidden="true">→</span></a>

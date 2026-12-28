@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I connected a feature brief to machine translation. Coordinators spent less time waiting for developers to supply a second version of the UI copy.">
+  <title>One brief for linguists and AI | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #eae4f3">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Translation workflow · Yango</p>
+          <h1>One brief for linguists and AI</h1>
+          <p class="case-deck">Developers wrote UI copy in one language. Coordinators needed it in two. A translation task could sit for a day while the developer found time to write the second version.</p>
+        </div>
+        <figure class="case-plate">
+          <span class="art-tile photo-cover photo-translation-handoff" aria-hidden="true"><span class="photo-print"><img class="snapshot" src="../assets/photos/round-window.webp" width="1000" height="750" alt="" decoding="async"></span><span class="photo-tape"></span></span>
+          <figcaption class="case-result"><strong>Nearly 90%</strong> <span>less time waiting for copy from developers, on average.</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="handoff">
+        <div><p class="case-stamp">My role</p><p class="case-role">I connected two workflows I'd built and measured how long coordinators had to wait for the copy.</p></div>
+        <div class="case-copy">
+          <h2 id="handoff">We already had a brief for the translator</h2>
+          <p>My <a href="context.html">context workflow</a> could already find the product task, a link to the design and someone who knew the feature. What if we gave the model the same brief we gave our linguists?</p>
+          <p>I connected the two workflows so translation starts as soon as the brief is ready. The model gets the original strings, the feature description and the glossary terms that match. To translate strings in batches and check that each translation was saved, I reused parts of my <a href="ui-translation.html">UI translation workflow</a>.</p>
+          <p>The workflow saves its progress in the task. If a batch stops halfway through, the next run picks up from the last completed step.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="handoff-times">
+        <div><p class="case-stamp">Results</p></div>
+        <div class="case-copy">
+          <h2 id="handoff-times">How long did coordinators have to wait?</h2>
+          <p>I compared two periods of equal length before and after the change. The average time a task spent waiting for a developer to provide the translation fell from about a day to under three hours.</p>
+          <p>I also checked a sample of tasks where the workflow had supplied the translation. In more than nine out of ten, the coordinator could move ahead without going back to the developer.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="two-clocks">
+        <div><p class="case-stamp">Timing</p></div>
+        <div class="case-demo">
+          <h2 id="two-clocks">Why did I time it twice?</h2>
+          <p>For tasks the workflow translated automatically, I measured how long the whole process took and how much of that time went into translation.</p>
+          <details name="time"><summary>Start when the task opens</summary><p>The median was just over three minutes until the translated copy was ready. This includes finding the product context.</p></details>
+          <details name="time"><summary>Start when the brief is ready</summary><p>The median was under half a minute. That's how long the translation step took once it had the information it needed.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="translation-scoring.html"><small>Next project</small><strong>Can one error change the ranking?</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I separated error annotation from scoring so we could inspect individual judgments and change the weights without running the language models again.">
+  <title>Can one error change the ranking? | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #e5efd9">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Evaluation tool · Yango</p>
+          <h1>Can one error change the ranking?</h1>
+          <p class="case-deck">Say we decide a wrong pickup time should cost twice as many points. Do we have to ask the AI judges to read every message again? I built a tool that lets us change the rules and reuse their annotations.</p>
+        </div>
+        <figure class="case-plate">
+          <span class="art-tile photo-cover photo-translation-scoring" aria-hidden="true"><span class="photo-print"><img class="snapshot" src="../assets/photos/frog-light.webp" width="1000" height="459" alt="" decoding="async"></span><span class="photo-tape"></span></span>
+          <figcaption class="case-result"><strong>4 AI judges</strong> <span>reviewed the same translations so I could compare their decisions message by message.</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="annotations">
+        <div><p class="case-stamp">My role</p><p class="case-role">I built the evaluation tool, defined the annotation format and wrote the scoring rules.</p></div>
+        <div class="case-copy">
+          <h2 id="annotations">I wanted to see the words behind the score</h2>
+          <p>A score alone doesn't tell a linguist which words to check. I asked each language model acting as a judge to point to the phrase, classify the error, explain it and suggest a correction.</p>
+          <p>My code checks the annotations and calculates the penalty. A failed request stays available for a retry. Otherwise, a missing answer could look like a translation with no errors.</p>
+          <p>From the ranking, I can open a message and see where the judges disagreed. If we change how much an error counts, I can recalculate the scores from the annotations we already have.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="scoring-example">
+        <div><p class="case-stamp">Try the scoring</p><p class="case-role">The weights here are illustrative. The translation with fewer penalty points wins.</p></div>
+        <div class="case-demo">
+          <h2 id="scoring-example">Which translation would you pick?</h2>
+          <p>Translation A turns “I'll pick you up at 8:15” into “I'll pick you up at 8:50.” Translation B keeps the time but has three minor wording issues, each worth one point.</p>
+          <fieldset class="score-demo">
+            <legend>Penalty for the wrong pickup time</legend>
+            <input id="cost-two" type="radio" name="weight" value="2" checked><label for="cost-two">2 points</label>
+            <input id="cost-three" type="radio" name="weight" value="3"><label for="cost-three">3 points</label>
+            <input id="cost-five" type="radio" name="weight" value="5"><label for="cost-five">5 points</label>
+            <div class="score-bars" aria-hidden="true">
+              <span>A</span><span class="score-track"><span class="score-fill"></span></span>
+              <span>B</span><span class="score-track"><span class="score-fill"></span></span>
+            </div>
+            <div class="score-verdict" aria-live="polite" aria-atomic="true">
+              <p class="score-two"><strong>A wins with 2 penalty points to B's 3.</strong> One timing error costs less than three wording issues.</p>
+              <p class="score-three"><strong>It's a tie at 3 points each.</strong> The totals hide two very different kinds of mistakes.</p>
+              <p class="score-five"><strong>B wins with 3 penalty points to A's 5.</strong> Getting the pickup time right now matters more than fixing the wording.</p>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="judges">
+        <div><p class="case-stamp">Results</p></div>
+        <div class="case-copy">
+          <h2 id="judges">Where the judges disagreed</h2>
+          <p>I brought more than 100,000 judgments together in one table. Each judge had reviewed the same set of translations. They agreed on the weakest system overall. On individual messages, one could flag a critical error where another saw nothing wrong.</p>
+          <p>We could pull those messages out for review. In the ride chat study, I also checked whether a difference in one message still mattered after the other person replied.</p>
+          <a class="case-cta" href="ride-chat.html#views-heading">See how I tested both sides of a chat <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="source-spellcheck.html"><small>Next project</small><strong>Checking Russian strings before translation</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>

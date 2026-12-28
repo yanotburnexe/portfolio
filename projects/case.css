@@ -119,6 +119,44 @@ body.case-page {
 .case-demo details[open] summary::after { content:'−'; }
 .case-demo summary:hover { background:#eeeae0; }
 .case-demo details > p { margin:0; padding:0 15px 14px; line-height:1.56; }
+.score-demo { border: 0; min-width: 0; margin: 0; padding: 0; }
+.score-demo legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+.score-demo input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.score-demo label {
+  display: inline-flex; min-height: 44px; align-items: center;
+  padding: 6px clamp(8px,2vw,18px); margin: 0 2px 6px 0;
+  background: var(--field-paper); border: 1px solid var(--field-ink);
+  border-radius: 30px; cursor: pointer; font-size: .94rem;
+}
+.score-demo input:checked + label { background: var(--field-ink); color: var(--field-paper); }
+.score-demo input:focus-visible + label { outline: 3px solid #633ab6; outline-offset: 3px; }
+.score-bars {
+  display: grid; grid-template-columns: auto 1fr; gap: 5px 12px;
+  align-items: center; margin: 12px 0 16px; font: 600 .94rem/1.5 var(--mono);
+}
+.score-track {
+  height: 16px; border: 1px solid var(--field-ink); border-radius: 3px;
+  background: var(--field-paper); overflow: hidden; position: relative;
+}
+.score-track::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to left, #23222485 1px, transparent 1px) left / 20% 100%;
+}
+.score-fill { display: block; height: 100%; width: var(--penalty-a,40%); background: #d18458; }
+.score-track:last-child .score-fill { width: 60%; background: #9683b9; }
+#cost-three:checked ~ .score-bars { --penalty-a: 60%; }
+#cost-five:checked ~ .score-bars { --penalty-a: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .score-fill { transition: width .22s ease-out; }
+}
+.score-verdict { background: var(--field-paper); margin-top: 12px; border-block: 1px solid #817e72; }
+.score-verdict p { display: none; margin: 0; padding: 15px; }
+#cost-two:checked ~ .score-verdict .score-two,
+#cost-three:checked ~ .score-verdict .score-three,
+#cost-five:checked ~ .score-verdict .score-five { display: block; }
+@media (forced-colors: active) {
+  .score-demo input:checked + label { outline: 3px double CanvasText; outline-offset: -5px; }
+}
 .case-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:center; padding:27px 0 36px; border-top:1px solid var(--field-ink); }
 .case-next { display:grid; grid-template-columns:auto auto; column-gap:16px; align-items:center; text-decoration:none; }
 .case-next small { grid-column:1; color:var(--field-muted); }

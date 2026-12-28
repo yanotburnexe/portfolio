@@ -228,6 +228,9 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .photo-indrive-tone { --mat: #e6bcc5; --ink-art: url("assets/ink/tone.svg"); --focal: 50% 58%; --turn: 2.4deg; --tape-x: 64%; }
 .photo-mt-routing { --mat: #f0cbb2; --ink-art: url("assets/ink/routing.svg"); --focal: 50% 48%; --turn: -1.7deg; --tape-x: 30%; }
 .photo-indrive-quality-index { --mat: #b9d7d4; --ink-art: url("assets/ink/quality-index.svg"); --focal: 50% 56%; --turn: 2deg; --tape-x: 68%; }
+.photo-ui-translation { --mat: #f0cbb2; --ink-art: url("assets/ink/routing.svg"); --focal: 50% 48%; --turn: -2.2deg; --tape-x: 38%; }
+.photo-translation-handoff { --mat: #d5c9e6; --ink-art: url("assets/ink/quality-index.svg"); --focal: 50% 68%; --turn: 2.1deg; --tape-x: 62%; }
+.photo-translation-scoring { --mat: #d1dfbd; --ink-art: url("assets/ink/scoring.svg"); --focal: 50% 50%; --turn: -1.6deg; --tape-x: 32%; }
 .photo-indrive-mt-evaluator { --mat: #d1dfbd; --ink-art: url("assets/ink/terms.svg"); --focal: 50% 48%; --turn: 1.8deg; --tape-x: 66%; }
 .photo-source-spellcheck { --mat: #e6bcc5; --ink-art: url("assets/ink/tone.svg"); --focal: 50% 62%; --turn: -2.1deg; --tape-x: 46%; }
 .photo-indrive-segmentation { --mat: #ecd698; --ink-art: url("assets/ink/context.svg"); --focal: 50% 36%; --turn: 2.3deg; --tape-x: 25%; }

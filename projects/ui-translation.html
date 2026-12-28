@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a workflow that translates new UI strings with a description of the feature and the right glossary terms. I measured how long it took to save each translation.">
+  <title>Translating UI strings in minutes | Yana Kolesnikova</title>
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page" style="--field-accent: #f7e3d6">
+  <a class="case-skip" href="#main">Skip to project</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../index.html" aria-label="Yana Kolesnikova, home">yk<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#writing"><span class="wide-label">Talks &amp; writing</span><span class="short-label">Talks</span></a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="contact" href="../index.html#contact"><span class="wide-label">Get in touch</span><span class="short-label">Contact</span> <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="case-frame">
+    <main id="main">
+      <a class="case-back" href="../index.html#work"><span aria-hidden="true">←</span> All projects</a>
+      <div class="case-intro">
+        <div>
+          <p class="case-category">Contextual MT · Yango</p>
+          <h1>Translating UI strings in minutes</h1>
+          <p class="case-deck">A new button can be ready to ship before anyone requests a translation. I built a workflow that spots new and updated UI strings, finds out what they do and translates them into another language.</p>
+        </div>
+        <figure class="case-plate">
+          <span class="art-tile photo-cover photo-ui-translation" aria-hidden="true"><span class="photo-print"><img class="snapshot" src="../assets/photos/paper-lanterns.webp" width="1000" height="750" alt="" decoding="async"></span><span class="photo-tape"></span></span>
+          <figcaption class="case-result"><strong>Over 97%</strong> <span>of the translations I timed were saved within five minutes of the workflow picking up each string.</span></figcaption>
+        </figure>
+      </div>
+      <section class="case-body" aria-labelledby="grouping">
+        <div><p class="case-stamp">My role</p><p class="case-role">I designed and built the workflow, then checked the context it produced and timed the translations.</p></div>
+        <div class="case-copy">
+          <h2 id="grouping">Which strings belong together?</h2>
+          <p>One code change can include copy for two unrelated features. If I give the translation model one description for the whole change, it can pick the right term for the wrong screen.</p>
+          <p>I taught the workflow to group strings by what they do in the product. For each group, the workflow looks up the feature and describes what the user sees or does. It also checks the product glossary, including cases where a term has a different ending in the sentence.</p>
+          <p>The model gets each group of strings with the relevant terms and the feature description. I added a check to confirm that the translation and its context reached the project. If a newer version causes a conflict, the workflow checks again before retrying.</p>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="word-choice">
+        <div><p class="case-stamp">Illustrative example</p></div>
+        <div class="case-demo">
+          <h2 id="word-choice">How would you translate <span lang="ru">“Готово”</span>?</h2>
+          <p>Here's the same Russian string in two places. Pick a screen to see the English copy.</p>
+          <details name="screen"><summary>A button below a list of filters</summary><p><strong>Done.</strong> The user has finished choosing filters and can close the panel.</p></details>
+          <details name="screen"><summary>A status next to an exported file</summary><p><strong>Ready.</strong> The export has finished. The user can download the file.</p></details>
+        </div>
+      </section>
+      <section class="case-body" aria-labelledby="timing">
+        <div><p class="case-stamp">Results</p></div>
+        <div class="case-copy">
+          <h2 id="timing">When was the translation actually ready?</h2>
+          <p>I started the clock when the workflow picked up a string and stopped it when I could confirm the translation had been saved. The median was under two and a half minutes. That leaves out the time between a developer adding a string and the workflow finding it.</p>
+          <p>I also read every feature description from the last week I measured. For more than nine out of ten strings, I could tell where the copy appeared and what the user was doing.</p>
+          <a class="case-cta" href="context.html">How I find context for translators <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="case-bottom">
+      <a class="case-next" href="translation-handoff.html"><small>Next project</small><strong>One brief for linguists and AI</strong><span aria-hidden="true">→</span></a>
+      <a href="../index.html#work">Back to all projects</a>
+    </footer>
+  </div>
+</body>
+</html>
